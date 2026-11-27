@@ -1,7 +1,7 @@
 import { MessageCircle } from "lucide-react";
 
 export function getWhatsAppContactHref(locale: "id" | "en") {
-  const number = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "");
+  const number = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "6282388587200").replace(/\D/g, "");
   const message = locale === "id" ? "Halo, saya ingin berdiskusi tentang proyek arsitektur atau renovasi." : "Hello, I would like to discuss an architecture or renovation project.";
   const validNumber = number && number.length >= 8 ? number : null;
   return validNumber
