@@ -1,4 +1,3 @@
-import { useLocale } from "next-intl";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, Check } from "lucide-react";
@@ -107,8 +106,9 @@ const renovationAdvantages = [
   },
 ];
 
-export default function HomePage() {
-  const locale = useLocale() as "id" | "en";
+export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale: requestedLocale } = await params;
+  const locale = requestedLocale === "en" ? "en" : "id";
   const id = locale === "id";
 
   return <>
@@ -220,3 +220,4 @@ export default function HomePage() {
     <WhatsAppContact locale={locale}/>
   </>;
 }
+
