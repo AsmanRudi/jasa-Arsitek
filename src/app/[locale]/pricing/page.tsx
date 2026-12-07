@@ -3,6 +3,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { PublicPageFrame } from "@/components/public-page-frame";
+import { getPublicPageCopy } from "@/lib/public-content";
+
+export const dynamic = "force-dynamic";
 
 type PageProps = { params: Promise<{ locale: string }> };
 type Localized = { id: string; en: string };
@@ -119,30 +122,31 @@ const technicalCategories: TechnicalCategory[] = [
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale } = await params;
   return locale === "en"
-    ? { title: "Home Renovation Design Pricing | Ruang Reka", description: "Review reference price tiers and the design drawing package for home renovation." }
-    : { title: "Harga Jasa Desain Renovasi Rumah | Ruang Reka", description: "Tinjau tarif acuan dan kelengkapan gambar desain renovasi rumah." };
+    ? { title: "Home Renovation Design Pricing", description: "Review reference price tiers and the design drawing package for home renovation." }
+    : { title: "Harga Jasa Desain Renovasi Rumah", description: "Tinjau tarif acuan dan kelengkapan gambar desain renovasi rumah." };
 }
 
 export default async function PricingPage({ params }: PageProps) {
   const { locale } = await params;
   const lang = locale === "en" ? "en" : "id";
   const id = lang === "id";
+  const copy = await getPublicPageCopy("pricing", lang);
   return <PublicPageFrame locale={lang}><main className="public-page renovation-pricing-page">
-    <header className="pricing-reference-hero"><h1>{id ? "Harga Jasa Desain Renovasi Rumah" : "Home Renovation Design Pricing"}</h1></header>
-    <section className="renovation-list-heading">
-      <p>{id ? "Informasi biaya desain dan lingkup pekerjaan untuk membantu Anda merencanakan renovasi rumah." : "Design fees and scope information to help you plan your home renovation."}</p>
-    </section>
+    <header className="pricing-page-intro">
+      <div><p className="renovation-kicker">{id ? "RENCANA BIAYA RENOVASI" : "RENOVATION DESIGN FEES"}</p><h1>{copy["hero.title"] || (id ? "Harga jasa desain renovasi rumah" : "Home renovation design fees")}</h1></div>
+      <p>{copy["hero.description"] || (id ? "Lihat kisaran biaya dan lingkup desain untuk merencanakan renovasi dengan lebih tenang." : "Explore design fee ranges and scope to plan your renovation with clarity.")}</p>
+    </header>
 
     <section className="renovation-pricing-table-wrap renovation-area-pricing">
-      <div className="renovation-pricing-table-title"><h2>{id ? "A. BIAYA DESAIN ARSITEKTUR" : "A. ARCHITECTURAL DESIGN FEE"}</h2></div>
-      <div className="renovation-pricing-table-scroll"><table className="renovation-pricing-table"><thead><tr><th>{id ? "Luas bangunan" : "Building area"}</th><th>{id ? "Biaya desain" : "Design fee"}</th></tr></thead><tbody>{areaFees.map(([area, fee])=><tr key={area}><th scope="row">{area}</th><td data-label={id ? "Biaya desain" : "Design fee"}>{fee}</td></tr>)}</tbody></table></div>
-      <p className="renovation-pricing-note">{id ? "Tarif dan cakupan ini merupakan materi acuan untuk review klien, bukan penawaran resmi Ruang Reka. Harga final mengikuti lingkup proyek yang disepakati." : "These rates and inclusions are reference material for client review, not an official Ruang Reka quote. Final pricing depends on the agreed project scope."}</p>
+      <div className="renovation-pricing-table-title"><p className="renovation-kicker">{id ? "TARIF ACUAN" : "REFERENCE RATES"}</p><h2>{id ? "Biaya desain arsitektur" : "Architectural design fees"}</h2><p className="pricing-table-intro">{id ? "Besaran biaya mengikuti luas bangunan. Tarif akhir dibahas setelah kebutuhan dan lingkup pekerjaan dipahami." : "Fees follow the building area. Final pricing is discussed after the project needs and scope are understood."}</p></div>
+      <div className="renovation-pricing-table-scroll"><table className="renovation-pricing-table"><thead><tr><th>{id ? "Luas bangunan" : "Building area"}</th><th>{id ? "Biaya desain" : "Design fee"}</th></tr></thead><tbody>{areaFees.map(([area, fee], index)=><tr key={area}><th scope="row">{copy[`fees.${index + 1}.area`] || area}</th><td data-label={id ? "Biaya desain" : "Design fee"}>{copy[`fees.${index + 1}.amount`] || fee}</td></tr>)}</tbody></table></div>
+      <p className="renovation-pricing-note">{id ? "Tarif dan cakupan ini merupakan materi acuan untuk review klien, bukan penawaran resmi Ruang Arsitek. Harga final mengikuti lingkup proyek yang disepakati." : "These rates and inclusions are reference material for client review, not an official Ruang Arsitek quote. Final pricing depends on the agreed project scope."}</p>
     </section>
 
     <section className="renovation-deliverables renovation-pricing-deliverables">
-      <div><h2>{id ? "B. KELENGKAPAN DAN LAYANAN YANG DIDAPAT" : "B. INCLUDED SERVICES AND DELIVERABLES"}</h2><p>{id ? "Setiap tahap membantu mengubah kebutuhan ruang menjadi rencana renovasi yang lebih jelas." : "Each stage turns your spatial needs into a clearer renovation plan."}</p></div>
+      <div><p className="renovation-kicker">{id ? "LINGKUP DESAIN" : "DESIGN SCOPE"}</p><h2>{id ? "Apa saja yang Anda dapatkan" : "What your design package includes"}</h2><p>{id ? "Setiap tahap membantu mengubah kebutuhan ruang menjadi rencana renovasi yang lebih jelas." : "Each stage turns your spatial needs into a clearer renovation plan."}</p></div>
       <div className="renovation-pricing-deliverable-content">
-        <ol className="renovation-inclusion-list">{inclusions.map((item, i)=><li key={item.id}><span>{String(i+1).padStart(2,"0")}</span>{item[lang]}</li>)}</ol>
+        <ol className="renovation-inclusion-list">{inclusions.map((item, i)=><li key={item.id}><span>{String(i+1).padStart(2,"0")}</span>{copy[`deliverables.${i + 1}`] || item[lang]}</li>)}</ol>
         <div className="pricing-design-samples">
           <figure className="pricing-design-sample"><figcaption><strong>{id ? "4. Gambar Teknis Arsitektur" : "4. Architectural Drawings"}</strong><span>{id ? "Contoh denah lantai dasar" : "Sample ground-floor plan"}</span></figcaption><div><Image src="/images/pricing-floor-plan-concept.png" alt={id ? "Ilustrasi denah teknis rumah dua lantai" : "Illustrative technical floor plan of a two-storey house"} fill sizes="(max-width: 760px) 100vw, 88vw"/></div></figure>
           <figure className="pricing-design-sample"><figcaption><strong>{id ? "5. Model 3D Arsitektur" : "5. Architectural 3D Model"}</strong><span>{id ? "Dua sudut pandang model konsep rumah" : "Two views of a residential concept model"}</span></figcaption><div><Image src="/images/pricing-3d-model-concept.png" alt={id ? "Dua tampilan model 3D konsep rumah modern" : "Two views of a modern house 3D concept model"} fill sizes="(max-width: 760px) 100vw, 88vw"/></div></figure>
@@ -155,8 +159,8 @@ export default async function PricingPage({ params }: PageProps) {
 
     <section className="renovation-price-service-notes"><article><p className="renovation-kicker">{id ? "KONSULTASI & DESAIN" : "CONSULTATION & DESIGN"}</p><p>{id ? "Konsultasi dan pembahasan desain dapat dilakukan secara online untuk kebutuhan proyek di Indonesia." : "Consultation and design discussions can be held online for projects across Indonesia."}</p></article><article><p className="renovation-kicker">{id ? "MEETING & SURVEY" : "MEETINGS & SURVEYS"}</p><p>{id ? "Meeting, survey, dan pengukuran langsung dibahas berdasarkan lokasi serta ketentuan yang disepakati." : "In-person meetings, surveys, and measurements are arranged according to location and agreed terms."}</p></article></section>
 
-    <section className="renovation-technical-specs"><div className="renovation-section-heading"><div><p className="renovation-kicker">{id ? "RINCIAN DOKUMEN" : "DRAWING SCHEDULE"}</p><h2>{id ? "Daftar gambar teknis" : "Technical drawing schedule"}</h2></div><p>{id ? "Daftar berikut merupakan acuan lingkup gambar dan perlu disesuaikan dengan kebutuhan tiap proyek." : "The following schedule is a reference and should be tailored to each project’s needs."}</p></div><div className="renovation-technical-list">{technicalCategories.map((category, categoryIndex)=><details className="renovation-technical-category" key={category.title.id} open><summary><span>0{categoryIndex+1}</span><strong>{category.title[lang]}</strong><small>{category.items.length} {id ? "item" : "items"}</small></summary><ol>{category.items.map((item, index)=><li key={item.id}><span>{String(index+1).padStart(2,"0")}</span>{item[lang]}</li>)}</ol></details>)}</div></section>
+    <section className="renovation-technical-specs"><div className="renovation-section-heading"><div><p className="renovation-kicker">{id ? "RINCIAN DOKUMEN" : "DRAWING SCHEDULE"}</p><h2>{id ? "Daftar gambar teknis" : "Technical drawing schedule"}</h2></div><p>{id ? "Daftar berikut merupakan acuan lingkup gambar dan perlu disesuaikan dengan kebutuhan tiap proyek." : "The following schedule is a reference and should be tailored to each project’s needs."}</p></div><div className="renovation-technical-list">{technicalCategories.map((category, categoryIndex)=><details className="renovation-technical-category" key={category.title.id}><summary><span>0{categoryIndex+1}</span><strong>{category.title[lang]}</strong><small>{category.items.length} {id ? "item" : "items"}</small></summary><ol>{category.items.map((item, index)=><li key={item.id}><span>{String(index+1).padStart(2,"0")}</span>{item[lang]}</li>)}</ol></details>)}</div></section>
 
-    <section className="renovation-list-cta"><div><p className="renovation-kicker">{id ? "KONSULTASIKAN KEBUTUHAN ANDA" : "DISCUSS YOUR PROJECT"}</p><h2>{id ? "Minta rincian penawaran setelah lingkup Ruang Reka ditetapkan." : "Request a detailed quote after Ruang Reka’s scope is defined."}</h2></div><Link href={`/${lang}/contact`}>{id ? "Konsultasi" : "Get in touch"}<ArrowUpRight size={17}/></Link></section>
+    <section className="renovation-list-cta"><div><p className="renovation-kicker">{id ? "KONSULTASIKAN KEBUTUHAN ANDA" : "DISCUSS YOUR PROJECT"}</p><h2>{id ? "Minta rincian penawaran setelah lingkup Ruang Arsitek ditetapkan." : "Request a detailed quote after Ruang Arsitek’s scope is defined."}</h2></div><Link href={`/${lang}/contact`}>{id ? "Konsultasi" : "Get in touch"}<ArrowUpRight size={17}/></Link></section>
   </main></PublicPageFrame>;
 }

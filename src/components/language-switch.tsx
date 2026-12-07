@@ -20,5 +20,6 @@ export function LanguageSwitch() {
   const router = useRouter();
   const next = locale === "id" ? "en" : "id";
   const target = translatedRoutes[pathname] ?? pathname.replace(/^\/(id|en)/, `/${next}`);
-  return <button className="locale-switch" type="button" onClick={() => router.replace(target)} aria-label={locale === "id" ? "Switch to English" : "Ganti ke Bahasa Indonesia"}>{locale === "id" ? "EN" : "ID"}</button>;
+  const visibleLabel = locale === "id" ? "EN" : "ID";
+  return <button className="locale-switch" type="button" onClick={() => router.replace(target)} aria-label={locale === "id" ? `${visibleLabel}, switch to English` : `${visibleLabel}, ganti ke Bahasa Indonesia`}>{visibleLabel}</button>;
 }

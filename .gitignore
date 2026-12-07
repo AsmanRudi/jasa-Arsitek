@@ -1,5 +1,11 @@
 node_modules/
 .next/
+.next-dev/
+.playwright-cli/
+/.local-postgres/
+/src/generated/prisma/
+/public/uploads/
+/backups/
 .env*
 !.env.example
 coverage/

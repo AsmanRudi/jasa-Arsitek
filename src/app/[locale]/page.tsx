@@ -1,4 +1,3 @@
-import { useLocale } from "next-intl";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, Check } from "lucide-react";
@@ -6,11 +5,14 @@ import { PublicSiteHeader } from "@/components/public-site-header";
 import { PublicSiteFooter } from "@/components/public-site-footer";
 import { WhatsAppContact } from "@/components/whatsapp-contact";
 import { ScrollReveal } from "@/components/scroll-reveal";
+import { getPublicPageCopy, getPublishedContent } from "@/lib/public-content";
+
+export const dynamic = "force-dynamic";
 
 const projects = [
-  { title: { id: "Rumah dengan Cahaya Alami", en: "A Home Shaped by Daylight" }, location: { id: "Desain hunian · Indonesia", en: "Residential design · Indonesia" }, before: "photo-1600607687939-ce8a6c25118c", after: "photo-1600210492486-724fe5c67fb0" },
-  { title: { id: "Ruang Hidup yang Lebih Terbuka", en: "A More Open Living Space" }, location: { id: "Inspirasi renovasi · Indonesia", en: "Renovation inspiration · Indonesia" }, before: "photo-1600566753086-00f18fb6b3ea", after: "photo-1600607687939-ce8a6c25118c" },
-  { title: { id: "Fasad Rumah Tropis", en: "A Tropical Home Facade" }, location: { id: "Konsep arsitektur · Indonesia", en: "Architecture concept · Indonesia" }, before: "photo-1600585154340-be6161a56a0c", after: "photo-1600607687939-ce8a6c25118c" },
+  { title: { id: "Rumah dengan Cahaya Alami", en: "A Home Shaped by Daylight" }, location: { id: "Desain hunian · Indonesia", en: "Residential design · Indonesia" }, image: "/images/home-benefit-style.webp" },
+  { title: { id: "Ruang Hidup yang Lebih Terbuka", en: "A More Open Living Space" }, location: { id: "Inspirasi renovasi · Indonesia", en: "Renovation inspiration · Indonesia" }, image: "/images/home-benefit-buildable.webp" },
+  { title: { id: "Fasad Rumah Tropis", en: "A Tropical Home Facade" }, location: { id: "Konsep arsitektur · Indonesia", en: "Architecture concept · Indonesia" }, image: "/images/home-benefit-redesign.webp" },
 ];
 
 const renovationServices = [
@@ -107,83 +109,100 @@ const renovationAdvantages = [
   },
 ];
 
-export default function HomePage() {
-  const locale = useLocale() as "id" | "en";
+export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale: requestedLocale } = await params;
+  const locale = requestedLocale === "en" ? "en" : "id";
   const id = locale === "id";
+  const [publishedProjects, pageCopy] = await Promise.all([
+    getPublishedContent("RENOVATION", locale),
+    getPublicPageCopy("home", locale),
+  ]);
+  const copy = (key: string, fallback: string) => pageCopy[key] || fallback;
+  const featuredProjects = publishedProjects.length
+    ? publishedProjects.slice(0, 3).map((project) => ({
+      title: project.title,
+      location: project.category,
+      image: project.images[1]?.url ?? project.images[0]?.url ?? "/images/portfolio-tropical-renovation-concept.png",
+    }))
+    : projects.map((project) => ({
+      title: project.title[locale],
+      location: project.location[locale],
+      image: project.image,
+    }));
+  const featuredAdvantage = renovationAdvantages[0];
 
   return <>
     <PublicSiteHeader locale={locale}/>
     <main id="main-content" className="renovation-home" tabIndex={-1}>
-      <section className="renovation-hero">
-        <Image src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2400&q=88" alt={id ? "Rumah modern dengan taman dan fasad hangat" : "Modern home with garden and warm facade"} fill priority sizes="100vw" />
-        <div className="renovation-hero-shade" />
+      <section className="renovation-hero renovation-hero--immersive">
+        <Image className="renovation-hero-background" src="/images/home-benefit-premium.webp" alt="" fill priority sizes="100vw" />
         <div className="renovation-hero-copy">
-          <p>{id ? "ARSITEKTUR · INTERIOR · RENOVASI" : "ARCHITECTURE · INTERIORS · RENOVATION"}</p>
-          <h1>{id ? "Rumah impian Anda, dimulai dari ruang yang terasa tepat." : "Your dream home starts with a space that feels right."}</h1>
-          <Link href={`/${locale}/contact`}>{id ? "Konsultasi" : "Get in touch"}<ArrowUpRight size={17}/></Link>
+          <p>{copy("hero.kicker", id ? "ARSITEKTUR · INTERIOR · RENOVASI" : "ARCHITECTURE · INTERIORS · RENOVATION")}</p>
+          <h1>{copy("hero.title", id ? "Rumah impian Anda, dimulai dari ruang yang terasa tepat." : "Your dream home starts with a space that feels right.")}</h1>
+          <div className="renovation-hero-actions">
+            <Link href={`/${locale}/contact`}>{copy("hero.cta", id ? "Konsultasi" : "Get in touch")}<ArrowUpRight size={17}/></Link>
+          </div>
         </div>
-        <span className="renovation-hero-index">RUANG REKA · {id ? "RUANG UNTUK HIDUP" : "ROOM TO LIVE"}</span>
+        <span className="renovation-hero-index">RUANG ARSITEK / {id ? "RUANG UNTUK HIDUP" : "ROOM TO LIVE"}</span>
       </section>
 
       <section className="renovation-pain" aria-labelledby="renovation-pain-title">
         <div className="renovation-pain-inner">
-          <p className="renovation-kicker">{id ? "RUMAH BERKEMBANG BERSAMA PENGHUNINYA" : "HOMES CHANGE WITH THE PEOPLE IN THEM"}</p>
-          <h2 id="renovation-pain-title">{id ? "Ada bagian rumah yang ingin Anda ubah?" : "Is there something you wish you could change at home?"}</h2>
+          <p className="renovation-kicker">{copy("needs.kicker", id ? "RUMAH BERKEMBANG BERSAMA PENGHUNINYA" : "HOMES CHANGE WITH THE PEOPLE IN THEM")}</p>
+          <h2 id="renovation-pain-title">{copy("needs.title", id ? "Ada bagian rumah yang ingin Anda ubah?" : "Is there something you wish you could change at home?")}</h2>
           <div className="renovation-pain-grid">
-            {(id ? ["Tampilan rumah sudah terasa usang?", "Ruang keluarga kurang lega?", "Butuh ruang baru untuk keluarga?", "Rumah terasa gelap atau pengap?", "Ingin tata ruang yang lebih sesuai?"] : ["Does your home feel dated?", "Could your living area feel more open?", "Do you need another room?", "Does the house feel dark or stuffy?", "Could the layout work better for you?"]).map((item, i) => <p key={item}><span>0{i + 1}</span>{item}</p>)}
+            {(id ? ["Tampilan rumah sudah terasa usang?", "Ruang keluarga kurang lega?", "Butuh ruang baru untuk keluarga?", "Rumah terasa gelap atau pengap?", "Ingin tata ruang yang lebih sesuai?"] : ["Does your home feel dated?", "Could your living area feel more open?", "Do you need another room?", "Does the house feel dark or stuffy?", "Could the layout work better for you?"]).map((item, i) => <p key={i}><span>0{i + 1}</span>{copy(`needs.item.${i + 1}`, item)}</p>)}
           </div>
-          <strong>{id ? "Ruang Reka membantu Anda menemukan jawabannya." : "Ruang Reka helps you find the right way forward."}</strong>
+          <strong>{copy("needs.summary", id ? "Ruang Arsitek membantu Anda menemukan jawabannya." : "Ruang Arsitek helps you find the right way forward.")}</strong>
         </div>
       </section>
 
       <section className="renovation-projects" aria-labelledby="renovation-project-title">
         <div className="renovation-section-heading">
-          <div><p className="renovation-kicker">{id ? "GAGASAN UNTUK RUANG ANDA" : "IDEAS FOR YOUR HOME"}</p><h2 id="renovation-project-title">{id ? "Lihat kemungkinan sebelum renovasi dimulai." : "See what your home could become."}</h2></div>
-          <p>{id ? "Setiap perubahan dimulai dari memahami kondisi, kebutuhan, dan karakter rumah." : "Every transformation begins by understanding the home, its needs, and its character."}</p>
+          <div><p className="renovation-kicker">{copy("portfolio.kicker", id ? "GAGASAN UNTUK RUANG ANDA" : "IDEAS FOR YOUR HOME")}</p><h2 id="renovation-project-title">{copy("portfolio.title", id ? "Lihat kemungkinan sebelum renovasi dimulai." : "See what your home could become.")}</h2></div>
+          <p>{copy("portfolio.intro", id ? "Setiap perubahan dimulai dari memahami kondisi, kebutuhan, dan karakter rumah." : "Every transformation begins by understanding the home, its needs, and its character.")}</p>
         </div>
-        <p className="renovation-image-note">{id ? "Contoh gambar merupakan referensi editorial, bukan dokumentasi proyek Ruang Reka." : "Images are editorial references, not documentation of Ruang Reka projects."}</p>
+        <p className="renovation-image-note">{publishedProjects.length ? (id ? "Karya yang telah diterbitkan oleh Ruang Arsitek." : "Projects published by Ruang Arsitek.") : (id ? "Contoh gambar merupakan referensi editorial, bukan dokumentasi proyek Ruang Arsitek." : "Images are editorial references, not documentation of Ruang Arsitek projects.")}</p>
         <div className="renovation-project-grid">
-          {projects.map((project, i) => <ScrollReveal className="renovation-project-reveal" delay={i * 90} key={project.title.id}><article className="renovation-project-card">
-            <div className="renovation-pair">
-              <figure><div><Image src={`https://images.unsplash.com/${project.before}?auto=format&fit=crop&w=1100&q=82`} alt={id ? `Referensi kondisi awal ${project.title.id}` : `Initial-state reference for ${project.title.en}`} fill sizes="(max-width: 700px) 100vw, 50vw"/></div><figcaption>{id ? "REFERENSI KONDISI" : "EXISTING HOME"}</figcaption></figure>
-              <figure><div><Image src={`https://images.unsplash.com/${project.after}?auto=format&fit=crop&w=1100&q=82`} alt={id ? `Referensi arah desain ${project.title.id}` : `Design direction reference for ${project.title.en}`} fill sizes="(max-width: 700px) 100vw, 50vw"/></div><figcaption>{id ? "ARAH DESAIN" : "DESIGN DIRECTION"}</figcaption></figure>
-            </div>
-            <div className="renovation-project-caption"><div><h3>{project.title[locale]}</h3><p>{project.location[locale]}</p></div><span>0{i + 1}</span></div>
+          {featuredProjects.map((project, i) => <ScrollReveal className="renovation-project-reveal" delay={i * 90} key={`${project.title}-${i}`}><article className="renovation-project-card">
+            <div className="renovation-project-image"><Image src={project.image} alt={id ? `Visual desain ${project.title}` : `Design visualization for ${project.title}`} fill sizes="(max-width: 700px) 100vw, 54vw" unoptimized={publishedProjects.length > 0}/><span>{project.location || (id ? "Desain renovasi" : "Renovation design")}</span></div>
+            <div className="renovation-project-caption"><div><h3>{project.title}</h3><p>{id ? "Ruang yang dirancang untuk keseharian." : "Spaces shaped for everyday living."}</p></div><span aria-hidden="true"><ArrowUpRight size={17}/></span></div>
           </article></ScrollReveal>)}
         </div>
       </section>
 
       <section className="renovation-project-cta-band">
-        <Link href={`/${locale}/portfolio`}>{id ? "Semua Desain Renovasi" : "Explore Renovation Designs"}<ArrowUpRight size={17}/></Link>
+        <Link href={`/${locale}/portfolio`}>{copy("portfolio.cta", id ? "Semua Desain Renovasi" : "Explore Renovation Designs")}<ArrowUpRight size={17}/></Link>
       </section>
 
       <section className="renovation-services-section" aria-labelledby="renovation-services-title">
         <div className="renovation-services-inner">
-          <h2 id="renovation-services-title">{id ? "Perubahan rumah, dirancang sesuai cara Anda hidup." : "A home transformation, shaped around how you live."}</h2>
-          <p className="renovation-services-intro">{id ? "Dari memperbarui satu ruang hingga merombak seluruh rumah, mulai dengan lingkup yang paling berarti bagi Anda." : "From refreshing one room to reimagining the whole home, start with the changes that matter most to you."}</p>
+          <h2 id="renovation-services-title">{copy("services.title", id ? "Perubahan rumah, dirancang sesuai cara Anda hidup." : "A home transformation, shaped around how you live.")}</h2>
+          <p className="renovation-services-intro">{copy("services.intro", id ? "Dari memperbarui satu ruang hingga merombak seluruh rumah, mulai dengan lingkup yang paling berarti bagi Anda." : "From refreshing one room to reimagining the whole home, start with the changes that matter most to you.")}</p>
           <div className="renovation-service-options">{renovationServices.map((service, index) => <article key={service.title.id}>
             <span aria-hidden="true">{index + 1}</span>
-            <div><h3>{service.title[locale]}</h3><p>{service.description[locale]}</p></div>
+            <div><h3>{copy(`services.${index + 1}.title`, service.title[locale])}</h3><p>{copy(`services.${index + 1}.description`, service.description[locale])}</p></div>
           </article>)}</div>
         </div>
       </section>
 
       <section className="renovation-advantages-section" aria-labelledby="renovation-advantages-title">
         <div className="renovation-advantages-inner">
-          <h2 id="renovation-advantages-title">{id ? "Rencana renovasi yang berangkat dari kebutuhan Anda." : "A renovation plan shaped around what matters to you."}</h2>
-          <p className="renovation-advantages-intro">{id ? "Temukan cara yang lebih jelas untuk memperbarui rumah—dari ide pertama hingga rencana desain siap dibahas." : "Find a clearer way to renew your home, from the first idea to a design plan ready to discuss."}</p>
-          <div className="renovation-advantages-list">
-            {renovationAdvantages.map((advantage, index) => <ScrollReveal key={advantage.image} className="renovation-advantage-reveal" delay={Math.min(index, 4) * 70}>
-              <div className="renovation-advantages-card">
-                <div className="renovation-advantages-photo">
-                  <Image src={`/images/home-benefit-${advantage.image}.webp`} alt={advantage.alt[locale]} fill sizes="(max-width: 760px) 100vw, 50vw" />
-                </div>
-                <article>
-                  <div className="renovation-advantages-heading"><span aria-hidden="true"><Check size={25} strokeWidth={3}/></span><h3>{advantage.title[locale]}</h3></div>
-                  {advantage.paragraphs.map((paragraph) => <p key={paragraph.id}>{paragraph[locale]}</p>)}
-                </article>
-              </div>
-            </ScrollReveal>)}
+          <h2 id="renovation-advantages-title">{copy("benefits.title", id ? "Rencana renovasi yang berangkat dari kebutuhan Anda." : "A renovation plan shaped around what matters to you.")}</h2>
+          <p className="renovation-advantages-intro">{copy("benefits.intro", id ? "Temukan cara yang lebih jelas untuk memperbarui rumah—dari ide pertama hingga rencana desain siap dibahas." : "Find a clearer way to renew your home, from the first idea to a design plan ready to discuss.")}</p>
+          <div className="renovation-advantages-feature">
+            <div className="renovation-advantages-photo"><Image src={`/images/home-benefit-${featuredAdvantage.image}.webp`} alt={featuredAdvantage.alt[locale]} fill sizes="(max-width: 760px) 100vw, 46vw" /></div>
+            <article>
+              <p className="renovation-kicker">{id ? "ARAH DESAIN" : "DESIGN APPROACH"}</p>
+              <h3>{copy(`benefits.${featuredAdvantage.image}.title`, featuredAdvantage.title[locale])}</h3>
+              {featuredAdvantage.paragraphs.map((paragraph, paragraphIndex) => <p key={paragraph.id}>{copy(`benefits.${featuredAdvantage.image}.paragraph.${paragraphIndex + 1}`, paragraph[locale])}</p>)}
+            </article>
+          </div>
+          <div className="renovation-advantage-list" aria-label={id ? "Keunggulan layanan Ruang Arsitek" : "Ruang Arsitek service benefits"}>
+            {renovationAdvantages.slice(1).map((advantage, index) => <details className="renovation-advantage-item" key={advantage.image}>
+              <summary><span>{String(index + 1).padStart(2, "0")}</span><strong>{copy(`benefits.${advantage.image}.title`, advantage.title[locale])}</strong><i aria-hidden="true"/></summary>
+              <div>{advantage.paragraphs.map((paragraph, paragraphIndex) => <p key={paragraph.id}>{copy(`benefits.${advantage.image}.paragraph.${paragraphIndex + 1}`, paragraph[locale])}</p>)}</div>
+            </details>)}
           </div>
           <p className="renovation-advantages-more">{id ? "Ruang lingkup desain dapat mencakup hal-hal berikut, sesuai kesepakatan proyek:" : "Depending on the agreed project scope, design services may include:"}</p>
           <div className="renovation-advantages-highlights">
@@ -207,10 +226,7 @@ export default function HomePage() {
               "Structural drawings when included in the proposal",
               "Electrical and plumbing layouts to suit the project",
               "Digital files and printed documents as agreed",
-            ]).map((benefit, index) => <article key={benefit} className={index === 0 ? "is-featured" : undefined}>
-              <div className="renovation-highlight-meta"><span>{String(index + 1).padStart(2, "0")}</span><span aria-hidden="true"><Check size={19} strokeWidth={2.7}/></span></div>
-              <h3>{benefit}</h3>
-            </article>)}
+            ]).map((benefit, index) => <p key={benefit}><Check size={17} strokeWidth={2.4} aria-hidden="true"/><span>{copy(`benefits.highlight.${index + 1}`, benefit)}</span></p>)}
           </div>
         </div>
       </section>

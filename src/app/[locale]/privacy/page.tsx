@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { PublicPageFrame } from "@/components/public-page-frame";
 
+export const dynamic = "force-dynamic";
+
 type PolicyPageProps = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: PolicyPageProps): Promise<Metadata> {
   const { locale } = await params;
-  return locale === "en" ? { title: "Privacy Information | Ruang Reka" } : { title: "Informasi Privasi | Ruang Reka" };
+  return locale === "en" ? { title: "Privacy Information" } : { title: "Informasi Privasi" };
 }
 
 export default async function PrivacyPage({ params }: PolicyPageProps) {
@@ -13,16 +15,16 @@ export default async function PrivacyPage({ params }: PolicyPageProps) {
   const id = requestedLocale !== "en";
   const locale = id ? "id" : "en";
   const sections = id ? [
-    ["Informasi yang Anda bagikan", "Situs ini tidak menyediakan formulir konsultasi atau akun pelanggan. Tombol WhatsApp hanya membuka percakapan dengan pesan awal; informasi tidak terkirim sampai Anda memilih mengirimkannya."],
-    ["WhatsApp", "Jika Anda mengirim pesan, informasi akan diproses melalui WhatsApp dan diterima oleh nomor tujuan yang Anda pilih. Penggunaan WhatsApp mengikuti kebijakan privasi dan ketentuan layanan WhatsApp."],
-    ["Penyimpanan situs", "Situs presentasi ini tidak menyimpan permintaan konsultasi atau data pelanggan ke dalam basis data. Jangan membagikan informasi sensitif yang tidak diperlukan melalui kanal komunikasi."],
-    ["Pembaruan", "Informasi badan usaha dan kontak pengelola data perlu dilengkapi oleh pemilik usaha sebelum publikasi final. Halaman ini merupakan draf informasi awal."],
+    ["Informasi yang Anda berikan", "Saat meminta konsultasi, Anda dapat memberikan nama, nomor telepon, lokasi proyek, serta kebutuhan renovasi atau pembangunan. Berikan hanya informasi yang diperlukan dan jangan mengirimkan kata sandi, data keuangan, atau informasi sensitif lainnya."],
+    ["Cara informasi digunakan", "Informasi digunakan untuk memahami kebutuhan proyek, menjawab pertanyaan, dan menindaklanjuti permintaan Anda. Permintaan dari formulir PBG / SLF disimpan pada sistem konsultasi yang hanya dapat diakses oleh tim berwenang. Pesan yang dikirim melalui asisten virtual dapat diproses oleh penyedia layanan yang mendukung fitur tersebut. Percakapan hanya disimpan setelah Anda menyetujui pemberitahuan privasi di chat."],
+    ["Berbagi informasi dan WhatsApp", "Kami tidak menjual informasi pribadi Anda. Informasi yang diperlukan dapat ditangani oleh penyedia layanan yang membantu menjalankan komunikasi di situs. Jika Anda memilih WhatsApp, pesan diproses oleh WhatsApp sesuai kebijakan privasi mereka dan baru terkirim setelah Anda meninjaunya serta menekan tombol kirim."],
+    ["Permintaan dan pertanyaan privasi", "Anda dapat meminta koreksi atau penghapusan informasi konsultasi dengan menghubungi Ruang Arsitek melalui kanal WhatsApp yang tersedia di situs ini. Kami akan meninjau permintaan tersebut dan menindaklanjutinya sesuai kewajiban yang berlaku."],
   ] : [
-    ["Information you share", "This site does not provide a consultation form or customer accounts. The WhatsApp button only opens a conversation with a starter message; no information is sent until you choose to send it."],
-    ["WhatsApp", "If you send a message, it is processed through WhatsApp and received by the destination number you choose. WhatsApp's privacy policy and terms apply to your use of that service."],
-    ["Website storage", "This presentation site does not store consultation requests or customer data in a database. Avoid sharing sensitive information that is not needed for your inquiry."],
-    ["Updates", "Business entity and data contact details should be completed by the business owner before final publication. This page is an initial draft."],
+    ["Information you provide", "When requesting a consultation, you may share your name, phone number, project location, and renovation or construction needs. Please provide only what is needed and do not send passwords, financial details, or other sensitive information."],
+    ["How we use information", "We use this information to understand your project, answer questions, and follow up on your request. Requests submitted through the PBG / SLF form are stored in the consultation system, which is accessible only to authorized team members. Messages sent through the virtual assistant may be processed by service providers that support the feature. Conversations are stored only after you agree to the privacy notice shown in the chat."],
+    ["Information sharing and WhatsApp", "We do not sell your personal information. Information needed to provide the site’s communication features may be handled by service providers. If you choose WhatsApp, your message is processed by WhatsApp under its privacy policy and is sent only after you review it and press send."],
+    ["Privacy requests and questions", "You may request correction or deletion of consultation information by contacting Ruang Arsitek through the WhatsApp channel available on this website. We will review and handle your request in line with applicable obligations."],
   ];
 
-  return <PublicPageFrame locale={locale}><main className="public-page legal-page"><section className="public-page-hero"><p className="eyebrow">RUANG REKA / {id ? "PRIVASI" : "PRIVACY"}</p><h1>{id ? "Informasi privasi dan komunikasi." : "Privacy and communication."}</h1><p>{id ? "Ringkasan tentang kanal komunikasi pada situs presentasi Ruang Reka." : "A summary of communication channels on the Ruang Reka presentation site."}</p></section><p className="legal-review-note">{id ? "Draf awal — tinjau dan lengkapi dengan pemilik usaha sebelum publikasi." : "Initial draft — review and complete with the business owner before publication."}</p><div className="legal-sections">{sections.map(([title, body], index) => <section key={title}><span>0{index + 1}</span><div><h2>{title}</h2><p>{body}</p></div></section>)}</div></main></PublicPageFrame>;
+  return <PublicPageFrame locale={locale}><main className="public-page legal-page"><section className="public-page-hero"><p className="eyebrow">RUANG ARSITEK / {id ? "PRIVASI" : "PRIVACY"}</p><h1>{id ? "Informasi privasi Anda." : "Your privacy."}</h1><p>{id ? "Informasi tentang data yang Anda bagikan saat menghubungi Ruang Arsitek." : "How we handle information you share when contacting Ruang Arsitek."}</p></section><div className="legal-sections">{sections.map(([title, body], index) => <section key={title}><span>0{index + 1}</span><div><h2>{title}</h2><p>{body}</p></div></section>)}</div></main></PublicPageFrame>;
 }

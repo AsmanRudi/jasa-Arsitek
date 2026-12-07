@@ -12,7 +12,7 @@ export function generateStaticParams() { return ["id", "en"].flatMap((locale) =>
 export async function generateMetadata({ params }: ArticlePageProps): Promise<Metadata> {
   const { locale, slug } = await params;
   const article = getArticle(locale === "en" ? "en" : "id", slug);
-  return article ? { title: `${article.title} | Ruang Reka`, description: article.summary, openGraph: { type: "article", title: article.title, description: article.summary, publishedTime: new Date(article.date).toISOString() } } : {};
+  return article ? { title: article.title, description: article.summary, openGraph: { type: "article", title: article.title, description: article.summary, publishedTime: new Date(article.date).toISOString() } } : {};
 }
 
 export default async function ArticlePage({ params }: ArticlePageProps) {
