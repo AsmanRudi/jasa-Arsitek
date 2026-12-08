@@ -1,5 +1,10 @@
 export type ArticleSection = { heading: string; paragraphs: string[] };
 export type PublicArticle = { slug: string; title: string; category: string; date: string; readMinutes: number; summary: string; sections: ArticleSection[] };
+export function fromPublishedContent(item: { slug: string; title: string; summary: string; body: string; category: string; publishedAt: string | null }): PublicArticle {
+  const paragraphs = item.body.split(/\r?\n\s*\r?\n/).map((part) => part.trim()).filter(Boolean);
+  const words = `${item.summary} ${item.body}`.trim().split(/\s+/).filter(Boolean).length;
+  return { slug: item.slug, title: item.title, category: item.category || "Artikel", date: item.publishedAt?.slice(0, 10) ?? new Date().toISOString().slice(0, 10), readMinutes: Math.max(1, Math.ceil(words / 200)), summary: item.summary, sections: [{ heading: item.title, paragraphs: paragraphs.length ? paragraphs : [item.summary] }] };
+}
 
 const articleData: Record<"id" | "en", PublicArticle[]> = {
   id: [

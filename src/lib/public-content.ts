@@ -9,6 +9,7 @@ export type PublishedContent = {
   body: string;
   category: string;
   authorName: string;
+  publishedAt: string | null;
   images: { url: string; altText: string }[];
 };
 
@@ -67,6 +68,7 @@ export async function getPublishedContent(kind: ContentKind, locale: "id" | "en"
         body: translation.body ?? "",
         category: item.category ?? "",
         authorName: translation.authorName ?? "",
+        publishedAt: item.publishedAt?.toISOString() ?? null,
         images: item.media.map(({ media }) => ({ url: media.publicUrl, altText: media.altText ?? translation.altText ?? translation.title })),
       }];
     });

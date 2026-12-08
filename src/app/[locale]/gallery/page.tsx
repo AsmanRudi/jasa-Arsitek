@@ -40,9 +40,9 @@ export default async function GalleryPage({ params, searchParams }: PageProps) {
   const parsedPage = Number.parseInt(query.page ?? "1", 10);
   const currentPage = Number.isFinite(parsedPage) ? Math.min(Math.max(parsedPage, 1), pageCount) : 1;
   const pageStart = (currentPage - 1) * pageSize;
-  const visibleConcepts = gallery.map((item, index) => ({ type: "concept" as const, item, index }));
   const visibleUploads = uploadedImages.map((entry, index) => ({ type: "upload" as const, ...entry, index }));
-  const visibleItems = [...visibleConcepts, ...visibleUploads].slice(pageStart, pageStart + pageSize);
+  const visibleConcepts = gallery.map((item, index) => ({ type: "concept" as const, item, index: uploadedImages.length + index }));
+  const visibleItems = [...visibleUploads, ...visibleConcepts].slice(pageStart, pageStart + pageSize);
   const pageNumbers: (number | "ellipsis")[] = pageCount <= 5
     ? Array.from({ length: pageCount }, (_, index) => index + 1)
     : [...new Set([1, currentPage - 1, currentPage, currentPage + 1, pageCount].filter((value) => value >= 1 && value <= pageCount))]
@@ -55,11 +55,11 @@ export default async function GalleryPage({ params, searchParams }: PageProps) {
   return <PublicPageFrame locale={lang}>
     <main className="public-page renovation-list-page reference-gallery-page">
       <section className="renovation-list-heading reference-gallery-heading">
-        <p className="renovation-kicker">RUANG ARSITEK / {id ? "INSPIRASI RENOVASI" : "RENOVATION INSPIRATION"}</p>
+        <p className="renovation-kicker">{copy["hero.kicker"] || (id ? "RUANG ARSITEK / INSPIRASI RENOVASI" : "RUANG ARSITEK / RENOVATION INSPIRATION")}</p>
         <h1>{copy["hero.title"] || (id ? "Rumah yang lebih pas dimulai dari sebuah gagasan." : "A home that fits you starts with an idea.")}</h1>
         <p>{copy["hero.description"] || (id ? "Jelajahi sembilan arah visual untuk membayangkan suasana, ruang, dan karakter rumah yang ingin Anda wujudkan." : "Explore nine visual directions to imagine the mood, spaces, and character of the home you want to create.")}</p>
       </section>
-      <p className="renovation-list-note">{publishedItems.length ? (id ? "Gambar galeri pilihan dari Ruang Arsitek." : "Selected gallery images from Ruang Arsitek.") : (id ? "Visual konsep orisinal untuk inspirasi. Gambar ini bukan dokumentasi proyek Ruang Arsitek." : "Original concept visuals for inspiration. These images are not documentation of Ruang Arsitek projects.")}</p>
+      <p className="renovation-list-note">{copy["gallery.note"] || (publishedItems.length ? (id ? "Gambar galeri pilihan dari Ruang Arsitek." : "Selected gallery images from Ruang Arsitek.") : (id ? "Visual konsep orisinal untuk inspirasi. Gambar ini bukan dokumentasi proyek Ruang Arsitek." : "Original concept visuals for inspiration. These images are not documentation of Ruang Arsitek projects."))}</p>
       <p className="reference-gallery-count" aria-live="polite">{galleryLabels.showing} {total ? pageStart + 1 : 0}–{Math.min(pageStart + pageSize, total)} {galleryLabels.of} {total} {id ? "visual" : "visuals"}</p>
       <div className="reference-gallery-grid">
         {visibleItems.map((entry) => entry.type === "concept" ? (() => {
@@ -74,7 +74,7 @@ export default async function GalleryPage({ params, searchParams }: PageProps) {
           <div className="reference-gallery-image is-uploaded" role="img" aria-label={entry.image.altText}>
             <Image src={entry.image.url} alt={entry.image.altText} fill sizes="(max-width: 760px) 100vw, 33vw" unoptimized />
           </div>
-          <figcaption><span>{String(gallery.length + entry.index + 1).padStart(2, "0")}</span><strong>{entry.item.title}</strong><ArrowUpRight size={17} aria-hidden="true"/></figcaption>
+          <figcaption><span>{String(entry.index + 1).padStart(2, "0")}</span><strong>{entry.item.title}</strong><ArrowUpRight size={17} aria-hidden="true"/></figcaption>
         </figure>)}
       </div>
       {pageCount > 1 && <nav className="gallery-pagination" aria-label={galleryLabels.pages}>
@@ -86,9 +86,9 @@ export default async function GalleryPage({ params, searchParams }: PageProps) {
         <span className="gallery-pagination-summary">{currentPage} / {pageCount}</span>
       </nav>}
       <section className="reference-gallery-cta">
-        <p className="renovation-kicker">{id ? "PUNYA RENCANA RENOVASI?" : "PLANNING A RENOVATION?"}</p>
-        <h2>{id ? "Mari cari arah desain yang terasa seperti rumah Anda." : "Let’s find a design direction that feels like home."}</h2>
-        <Link href={`/${lang}/contact`}>{id ? "Ceritakan rencana Anda" : "Tell us what you have in mind"}<ArrowUpRight size={17}/></Link>
+        <p className="renovation-kicker">{copy["cta.kicker"] || (id ? "PUNYA RENCANA RENOVASI?" : "PLANNING A RENOVATION?")}</p>
+        <h2>{copy["cta.title"] || (id ? "Mari cari arah desain yang terasa seperti rumah Anda." : "Let’s find a design direction that feels like home.")}</h2>
+        <Link href={`/${lang}/contact`}>{copy["cta.button"] || (id ? "Ceritakan rencana Anda" : "Tell us what you have in mind")}<ArrowUpRight size={17}/></Link>
       </section>
     </main>
   </PublicPageFrame>;

@@ -1,15 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
 import { authorizeAdminRequest } from "@/lib/admin-api";
 import { getPrismaClient } from "@/lib/db";
+import { PAGE_CONTENT_KEYS } from "@/lib/page-content-fields";
 
 export const runtime = "nodejs";
-const pageKeys = new Set(["home", "portfolio", "services", "construction", "pricing", "gallery", "testimonials", "contact", "faq", "about", "insights", "privacy", "terms", "navigation"]);
 
 export async function GET(request: NextRequest) {
   const denied = await authorizeAdminRequest(request);
   if (denied instanceof NextResponse) return denied;
   const pageKey = request.nextUrl.searchParams.get("page");
-  if (pageKey && !pageKeys.has(pageKey)) return NextResponse.json({ error: "Halaman tidak dikenal." }, { status: 400 });
+  if (pageKey && !Object.hasOwn(PAGE_CONTENT_KEYS, pageKey)) return NextResponse.json({ error: "Halaman tidak dikenal." }, { status: 400 });
   try {
     const rows = await getPrismaClient().sitePageContent.findMany({ where: pageKey ? { pageKey } : undefined, orderBy: [{ pageKey: "asc" }, { locale: "asc" }] });
     return NextResponse.json({ items: rows });
@@ -28,8 +28,13 @@ export async function PUT(request: NextRequest) {
   const pageKey = typeof input.pageKey === "string" ? input.pageKey : "";
   const locale = input.locale;
   const content = input.content;
-  if (!pageKeys.has(pageKey) || (locale !== "id" && locale !== "en") || !content || typeof content !== "object" || Array.isArray(content)) {
+  if (!Object.hasOwn(PAGE_CONTENT_KEYS, pageKey) || (locale !== "id" && locale !== "en") || !content || typeof content !== "object" || Array.isArray(content)) {
     return NextResponse.json({ error: "Halaman, bahasa, atau konten tidak valid." }, { status: 400 });
+  }
+  const allowedKeys = PAGE_CONTENT_KEYS[pageKey as keyof typeof PAGE_CONTENT_KEYS];
+  const entries = Object.entries(content);
+  if (entries.length > allowedKeys.size || entries.some(([key, value]) => !allowedKeys.has(key) || typeof value !== "string" || value.length > 5000)) {
+    return NextResponse.json({ error: "Field konten tidak dikenal atau melewati batas panjang." }, { status: 400 });
   }
   if (JSON.stringify(content).length > 50000) return NextResponse.json({ error: "Konten halaman terlalu besar." }, { status: 413 });
   try {

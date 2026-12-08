@@ -122,11 +122,15 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     ? publishedProjects.slice(0, 3).map((project) => ({
       title: project.title,
       location: project.category,
+      caption: project.summary || (id ? "Karya Ruang Arsitek" : "Ruang Arsitek project"),
+      alt: project.images[0]?.altText || (id ? `Visual desain ${project.title}` : `Design visualization for ${project.title}`),
       image: project.images[1]?.url ?? project.images[0]?.url ?? "/images/portfolio-tropical-renovation-concept.png",
     }))
-    : projects.map((project) => ({
-      title: project.title[locale],
-      location: project.location[locale],
+    : projects.map((project, index) => ({
+      title: copy(`portfolio.sample.${index + 1}.title`, project.title[locale]),
+      location: copy(`portfolio.sample.${index + 1}.location`, project.location[locale]),
+      caption: copy(`portfolio.sample.${index + 1}.caption`, id ? "Ruang yang dirancang untuk keseharian." : "Spaces shaped for everyday living."),
+      alt: copy(`portfolio.sample.${index + 1}.alt`, id ? `Visual desain ${project.title[locale]}` : `Design visualization for ${project.title[locale]}`),
       image: project.image,
     }));
   const featuredAdvantage = renovationAdvantages[0];
@@ -135,7 +139,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     <PublicSiteHeader locale={locale}/>
     <main id="main-content" className="renovation-home" tabIndex={-1}>
       <section className="renovation-hero renovation-hero--immersive">
-        <Image className="renovation-hero-background" src="/images/home-benefit-premium.webp" alt="" fill priority sizes="100vw" />
+        <Image className="renovation-hero-background" src="/images/ruang-arsitek-hero.webp" alt="" fill priority sizes="100vw" />
         <div className="renovation-hero-copy">
           <p>{copy("hero.kicker", id ? "ARSITEKTUR · INTERIOR · RENOVASI" : "ARCHITECTURE · INTERIORS · RENOVATION")}</p>
           <h1>{copy("hero.title", id ? "Rumah impian Anda, dimulai dari ruang yang terasa tepat." : "Your dream home starts with a space that feels right.")}</h1>
@@ -143,7 +147,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <Link href={`/${locale}/contact`}>{copy("hero.cta", id ? "Konsultasi" : "Get in touch")}<ArrowUpRight size={17}/></Link>
           </div>
         </div>
-        <span className="renovation-hero-index">RUANG ARSITEK / {id ? "RUANG UNTUK HIDUP" : "ROOM TO LIVE"}</span>
+        <span className="renovation-hero-index">{copy("hero.index", id ? "RUANG ARSITEK / RUANG UNTUK HIDUP" : "RUANG ARSITEK / ROOM TO LIVE")}</span>
       </section>
 
       <section className="renovation-pain" aria-labelledby="renovation-pain-title">
@@ -162,11 +166,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <div><p className="renovation-kicker">{copy("portfolio.kicker", id ? "GAGASAN UNTUK RUANG ANDA" : "IDEAS FOR YOUR HOME")}</p><h2 id="renovation-project-title">{copy("portfolio.title", id ? "Lihat kemungkinan sebelum renovasi dimulai." : "See what your home could become.")}</h2></div>
           <p>{copy("portfolio.intro", id ? "Setiap perubahan dimulai dari memahami kondisi, kebutuhan, dan karakter rumah." : "Every transformation begins by understanding the home, its needs, and its character.")}</p>
         </div>
-        <p className="renovation-image-note">{publishedProjects.length ? (id ? "Karya yang telah diterbitkan oleh Ruang Arsitek." : "Projects published by Ruang Arsitek.") : (id ? "Contoh gambar merupakan referensi editorial, bukan dokumentasi proyek Ruang Arsitek." : "Images are editorial references, not documentation of Ruang Arsitek projects.")}</p>
+        <p className="renovation-image-note">{copy("portfolio.note", publishedProjects.length ? (id ? "Karya yang telah diterbitkan oleh Ruang Arsitek." : "Projects published by Ruang Arsitek.") : (id ? "Contoh gambar merupakan referensi editorial, bukan dokumentasi proyek Ruang Arsitek." : "Images are editorial references, not documentation of Ruang Arsitek projects."))}</p>
         <div className="renovation-project-grid">
           {featuredProjects.map((project, i) => <ScrollReveal className="renovation-project-reveal" delay={i * 90} key={`${project.title}-${i}`}><article className="renovation-project-card">
-            <div className="renovation-project-image"><Image src={project.image} alt={id ? `Visual desain ${project.title}` : `Design visualization for ${project.title}`} fill sizes="(max-width: 700px) 100vw, 54vw" unoptimized={publishedProjects.length > 0}/><span>{project.location || (id ? "Desain renovasi" : "Renovation design")}</span></div>
-            <div className="renovation-project-caption"><div><h3>{project.title}</h3><p>{id ? "Ruang yang dirancang untuk keseharian." : "Spaces shaped for everyday living."}</p></div><span aria-hidden="true"><ArrowUpRight size={17}/></span></div>
+            <div className="renovation-project-image"><Image src={project.image} alt={project.alt} fill sizes="(max-width: 700px) 100vw, 54vw" unoptimized={publishedProjects.length > 0}/><span>{project.location || (id ? "Desain renovasi" : "Renovation design")}</span></div>
+            <div className="renovation-project-caption"><div><h3>{project.title}</h3><p>{project.caption}</p></div><span aria-hidden="true"><ArrowUpRight size={17}/></span></div>
           </article></ScrollReveal>)}
         </div>
       </section>
@@ -191,9 +195,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <h2 id="renovation-advantages-title">{copy("benefits.title", id ? "Rencana renovasi yang berangkat dari kebutuhan Anda." : "A renovation plan shaped around what matters to you.")}</h2>
           <p className="renovation-advantages-intro">{copy("benefits.intro", id ? "Temukan cara yang lebih jelas untuk memperbarui rumah—dari ide pertama hingga rencana desain siap dibahas." : "Find a clearer way to renew your home, from the first idea to a design plan ready to discuss.")}</p>
           <div className="renovation-advantages-feature">
-            <div className="renovation-advantages-photo"><Image src={`/images/home-benefit-${featuredAdvantage.image}.webp`} alt={featuredAdvantage.alt[locale]} fill sizes="(max-width: 760px) 100vw, 46vw" /></div>
+            <div className="renovation-advantages-photo"><Image src={`/images/home-benefit-${featuredAdvantage.image}.webp`} alt={copy(`benefits.${featuredAdvantage.image}.alt`, featuredAdvantage.alt[locale])} fill sizes="(max-width: 760px) 100vw, 46vw" /></div>
             <article>
-              <p className="renovation-kicker">{id ? "ARAH DESAIN" : "DESIGN APPROACH"}</p>
+              <p className="renovation-kicker">{copy("benefits.feature.kicker", id ? "ARAH DESAIN" : "DESIGN APPROACH")}</p>
               <h3>{copy(`benefits.${featuredAdvantage.image}.title`, featuredAdvantage.title[locale])}</h3>
               {featuredAdvantage.paragraphs.map((paragraph, paragraphIndex) => <p key={paragraph.id}>{copy(`benefits.${featuredAdvantage.image}.paragraph.${paragraphIndex + 1}`, paragraph[locale])}</p>)}
             </article>
@@ -204,7 +208,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <div>{advantage.paragraphs.map((paragraph, paragraphIndex) => <p key={paragraph.id}>{copy(`benefits.${advantage.image}.paragraph.${paragraphIndex + 1}`, paragraph[locale])}</p>)}</div>
             </details>)}
           </div>
-          <p className="renovation-advantages-more">{id ? "Ruang lingkup desain dapat mencakup hal-hal berikut, sesuai kesepakatan proyek:" : "Depending on the agreed project scope, design services may include:"}</p>
+          <p className="renovation-advantages-more">{copy("benefits.more", id ? "Ruang lingkup desain dapat mencakup hal-hal berikut, sesuai kesepakatan proyek:" : "Depending on the agreed project scope, design services may include:")}</p>
           <div className="renovation-advantages-highlights">
             {(id ? [
               "Konsultasi awal untuk memahami kebutuhan",

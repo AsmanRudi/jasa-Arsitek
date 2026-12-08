@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Activity,
   ArrowDownRight,
@@ -87,6 +87,7 @@ const navigation = [
   { label: "Portofolio", icon: FolderKanban },
   { label: "Galeri", icon: FileImage },
   { label: "Testimoni", icon: Star },
+  { label: "Artikel", icon: FileText },
   { label: "Navigasi", icon: FileText },
   { label: "Konsultasi", icon: MessageCircle },
   { label: "Percakapan", icon: MessageCircle },
@@ -107,13 +108,18 @@ export function AdminDashboardPreview({ locale, databaseState, data, permissions
   const [menuOpen, setMenuOpen] = useState(false);
   const [notice, setNotice] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
+  const searchDialogRef = useRef<HTMLElement>(null);
+  const searchReturnFocusRef = useRef<HTMLElement | null>(null);
+  const hadSearchOpenRef = useRef(false);
+  const menuTriggerRef = useRef<HTMLButtonElement>(null);
+  const hadMenuOpenRef = useRef(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [searchResults, setSearchResults] = useState<AdminSearchResult[]>([]);
   const [searchLoading, setSearchLoading] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
   const [activityOpen, setActivityOpen] = useState(false);
   const can = useCallback((permission: string) => !permissions || permissions.includes(permission), [permissions]);
-  const allowedMenu = (label: string) => can(({ Portofolio: "content:manage", Galeri: "content:manage", Testimoni: "content:manage", Navigasi: "settings:manage", Konsultasi: "leads:manage", Percakapan: "chat:manage", "AI Assistant": "chat:manage", "Akses pengguna": "users:manage" } as Record<string, string>)[label] || "dashboard:read");
+  const allowedMenu = (label: string) => can(({ Portofolio: "content:manage", Galeri: "content:manage", Testimoni: "content:manage", Artikel: "content:manage", Navigasi: "settings:manage", Konsultasi: "leads:manage", Percakapan: "chat:manage", "AI Assistant": "chat:manage", "Akses pengguna": "users:manage" } as Record<string, string>)[label] || "dashboard:read");
   const projects = data?.projects ?? (databaseState === "demo" ? demoProjects : []);
   const visibleActivities = activities ?? data?.activities ?? [];
   const section = active === "Ringkasan" ? "Ringkasan studio" : active;
@@ -123,17 +129,72 @@ export function AdminDashboardPreview({ locale, databaseState, data, permissions
     const handleShortcut = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
+        searchReturnFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
         setSearchOpen(true);
       }
       if (event.key === "Escape") {
         setSearchOpen(false);
         setHelpOpen(false);
         setActivityOpen(false);
+        setMenuOpen(false);
       }
     };
     window.addEventListener("keydown", handleShortcut);
     return () => window.removeEventListener("keydown", handleShortcut);
   }, []);
+
+  useEffect(() => {
+    if (!searchOpen) {
+      if (hadSearchOpenRef.current) {
+        hadSearchOpenRef.current = false;
+        if (searchReturnFocusRef.current?.isConnected) searchReturnFocusRef.current.focus();
+      }
+      return;
+    }
+
+    hadSearchOpenRef.current = true;
+    const dialog = searchDialogRef.current;
+    if (!dialog) return;
+
+    const getFocusableElements = () => Array.from(dialog.querySelectorAll<HTMLElement>(
+      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+    ));
+    dialog.querySelector<HTMLInputElement>("input")?.focus();
+
+    const keepFocusInsideDialog = (event: KeyboardEvent) => {
+      if (event.key !== "Tab") return;
+      const focusable = getFocusableElements();
+      if (!focusable.length) {
+        event.preventDefault();
+        dialog.focus();
+        return;
+      }
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (document.activeElement === last || !dialog.contains(document.activeElement))) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener("keydown", keepFocusInsideDialog);
+    return () => document.removeEventListener("keydown", keepFocusInsideDialog);
+  }, [searchOpen]);
+
+  useEffect(() => {
+    if (menuOpen) {
+      hadMenuOpenRef.current = true;
+      return;
+    }
+    if (hadMenuOpenRef.current) {
+      hadMenuOpenRef.current = false;
+      if (menuTriggerRef.current?.isConnected) menuTriggerRef.current.focus();
+    }
+  }, [menuOpen]);
 
   useEffect(() => {
     const term = searchTerm.trim();
@@ -160,7 +221,7 @@ export function AdminDashboardPreview({ locale, databaseState, data, permissions
         } catch { return []; }
       };
       if (can("content:manage")) {
-        for (const [kind, module] of [["RENOVATION", "Portofolio"], ["GALLERY", "Galeri"], ["TESTIMONIAL", "Testimoni"]]) {
+        for (const [kind, module] of [["RENOVATION", "Portofolio"], ["GALLERY", "Galeri"], ["TESTIMONIAL", "Testimoni"], ["ARTICLE", "Artikel"]]) {
           tasks.push(getResults(`/api/admin/content?${new URLSearchParams({ ...Object.fromEntries(params), kind })}`, module));
         }
       }
@@ -189,9 +250,14 @@ export function AdminDashboardPreview({ locale, databaseState, data, permissions
     setNotice(message);
   }
 
+  function openSearch() {
+    searchReturnFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    setSearchOpen(true);
+  }
+
   return (
     <main className="admin-app-shell">
-      <aside className={`admin-sidebar ${menuOpen ? "is-open" : ""}`}>
+      <aside id="admin-sidebar" className={`admin-sidebar ${menuOpen ? "is-open" : ""}`}>
         <Link className="admin-brand admin-brand-inverse" href={`/${locale}`}>
           <BrandMark className="brand-mark--admin"/>
           <span className="admin-brand-name">RUANG ARSITEK<small>STUDIO CONSOLE</small></span>
@@ -261,12 +327,12 @@ export function AdminDashboardPreview({ locale, databaseState, data, permissions
 
       <section className="admin-main">
         <header className="admin-topbar">
-          <button className="admin-mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Buka menu">
+          <button ref={menuTriggerRef} className="admin-mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? (isEnglish ? "Close menu" : "Tutup menu") : (isEnglish ? "Open menu" : "Buka menu")} aria-expanded={menuOpen} aria-controls="admin-sidebar">
             {menuOpen ? <X /> : <LayoutDashboard />}
           </button>
           <div className="admin-breadcrumb">Studio <ChevronRight size={14} /><span>{section}</span></div>
           <div className="admin-topbar-actions">
-            <button className="admin-search-button" onClick={() => setSearchOpen(true)}>
+            <button className="admin-search-button" onClick={openSearch} aria-label={isEnglish ? "Search studio records" : "Cari data studio"}>
               <Search size={17} /><span>Cari apa saja</span><kbd>⌘ K</kbd>
             </button>
             <button className="admin-bell" aria-label={isEnglish ? "Recent activity" : "Aktivitas terbaru"} aria-expanded={activityOpen} onClick={() => setActivityOpen((open) => !open)}>
@@ -312,6 +378,7 @@ export function AdminDashboardPreview({ locale, databaseState, data, permissions
           {active === "Portofolio" && <AdminContentManager kind="RENOVATION" locale={locale} translationEnabled={configuration.translation} />}
           {active === "Galeri" && <AdminContentManager kind="GALLERY" locale={locale} translationEnabled={configuration.translation} />}
           {active === "Testimoni" && <AdminContentManager kind="TESTIMONIAL" locale={locale} translationEnabled={configuration.translation} />}
+          {active === "Artikel" && <AdminContentManager kind="ARTICLE" locale={locale} translationEnabled={configuration.translation} />}
           {active === "Navigasi" && <AdminPageContentManager />}
           {active === "Konsultasi" && <AdminLeadsManager locale={locale} />}
           {active === "Percakapan" && <AdminConversationsManager />}
@@ -412,7 +479,7 @@ export function AdminDashboardPreview({ locale, databaseState, data, permissions
 
           <footer className="admin-footer"><span>© 2026 Ruang Arsitek · Studio Console</span><span>{databaseState === "connected" ? "DATABASE LIVE" : "UI PREVIEW"}<i /></span></footer>
           {notice && <div className="admin-toast" role="status">{notice}<button onClick={() => setNotice("")} aria-label="Tutup"><X size={15} /></button></div>}
-          {searchOpen && <div className="admin-search-backdrop" role="presentation" onMouseDown={(event) => { if (event.currentTarget === event.target) setSearchOpen(false); }}><section className="admin-search-dialog" role="dialog" aria-modal="true" aria-labelledby="admin-search-title"><div className="admin-search-input"><Search size={19}/><label id="admin-search-title" className="sr-only">{isEnglish ? "Search studio records" : "Cari data studio"}</label><input autoFocus value={searchTerm} onChange={(event) => setSearchTerm(event.target.value)} placeholder={isEnglish ? "Search content, consultations, or conversations" : "Cari konten, konsultasi, atau percakapan"}/><button type="button" onClick={() => setSearchOpen(false)} aria-label={isEnglish ? "Close search" : "Tutup pencarian"}><X size={17}/></button></div><div className="admin-search-results" aria-live="polite">{searchTerm.trim().length < 2 ? <p>{isEnglish ? "Type at least two characters." : "Ketik minimal dua karakter."}</p> : searchLoading ? <p>{isEnglish ? "Searching…" : "Mencari…"}</p> : searchResults.length ? searchResults.map((result) => <button type="button" key={`${result.module}-${result.id}`} onClick={() => { setActive(result.module); setSearchOpen(false); }}><span><strong>{result.title}</strong><small>{result.detail || result.module}</small></span><em>{result.module}</em></button>) : <p>{isEnglish ? "No matching records found in the sections available to your account." : "Tidak ditemukan data yang cocok pada bagian yang diizinkan untuk akun Anda."}</p>}</div></section></div>}
+          {searchOpen && <div className="admin-search-backdrop" role="presentation" onMouseDown={(event) => { if (event.currentTarget === event.target) setSearchOpen(false); }}><section ref={searchDialogRef} className="admin-search-dialog" role="dialog" aria-modal="true" aria-labelledby="admin-search-title" tabIndex={-1}><div className="admin-search-input"><Search size={19}/><span id="admin-search-title" className="sr-only">{isEnglish ? "Search studio records" : "Cari data studio"}</span><input aria-labelledby="admin-search-title" value={searchTerm} onChange={(event) => setSearchTerm(event.target.value)} placeholder={isEnglish ? "Search content, consultations, or conversations" : "Cari konten, konsultasi, atau percakapan"}/><button type="button" onClick={() => setSearchOpen(false)} aria-label={isEnglish ? "Close search" : "Tutup pencarian"}><X size={17}/></button></div><div className="admin-search-results" aria-live="polite">{searchTerm.trim().length < 2 ? <p>{isEnglish ? "Type at least two characters." : "Ketik minimal dua karakter."}</p> : searchLoading ? <p>{isEnglish ? "Searching…" : "Mencari…"}</p> : searchResults.length ? searchResults.map((result) => <button type="button" key={`${result.module}-${result.id}`} onClick={() => { setActive(result.module); setSearchOpen(false); }}><span><strong>{result.title}</strong><small>{result.detail || result.module}</small></span><em>{result.module}</em></button>) : <p>{isEnglish ? "No matching records found in the sections available to your account." : "Tidak ditemukan data yang cocok pada bagian yang diizinkan untuk akun Anda."}</p>}</div></section></div>}
         </div>
       </section>
     </main>

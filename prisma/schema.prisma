@@ -11,6 +11,7 @@ enum ContentKind {
   RENOVATION
   GALLERY
   TESTIMONIAL
+  ARTICLE
 }
 
 enum PublishStatus {
@@ -34,16 +35,16 @@ enum ConversationStatus {
 }
 
 model User {
-  id           String         @id @default(cuid())
-  email        String         @unique
-  name         String
-  passwordHash String
-  isActive     Boolean        @default(true)
-  sessionVersion Int          @default(0)
-  createdAt    DateTime       @default(now())
-  updatedAt    DateTime       @updatedAt
-  roles        UserRole[]
-  auditEntries AuditLog[]
+  id             String     @id @default(cuid())
+  email          String     @unique
+  name           String
+  passwordHash   String
+  isActive       Boolean    @default(true)
+  sessionVersion Int        @default(0)
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+  roles          UserRole[]
+  auditEntries   AuditLog[]
 }
 
 model Role {
@@ -84,49 +85,49 @@ model RolePermission {
 }
 
 model ContentItem {
-  id                    String              @id @default(cuid())
-  kind                  ContentKind
-  slug                  String              @unique
-  status                PublishStatus       @default(DRAFT)
-  category              String?
-  sortOrder             Int                 @default(0)
-  clientPublicationConsent Boolean          @default(false)
-  publishedAt           DateTime?
-  createdAt             DateTime            @default(now())
-  updatedAt             DateTime            @updatedAt
-  translations          ContentTranslation[]
-  media                 ContentMedia[]
+  id                       String               @id @default(cuid())
+  kind                     ContentKind
+  slug                     String               @unique
+  status                   PublishStatus        @default(DRAFT)
+  category                 String?
+  sortOrder                Int                  @default(0)
+  clientPublicationConsent Boolean              @default(false)
+  publishedAt              DateTime?
+  createdAt                DateTime             @default(now())
+  updatedAt                DateTime             @updatedAt
+  translations             ContentTranslation[]
+  media                    ContentMedia[]
 
   @@index([kind, status, sortOrder])
 }
 
 model ContentTranslation {
-  id          String      @id @default(cuid())
-  contentId   String
-  locale      String      @db.VarChar(5)
-  title       String
-  summary     String?
-  body        String?     @db.Text
-  altText     String?
-  authorName  String?
-  content     ContentItem @relation(fields: [contentId], references: [id], onDelete: Cascade)
+  id         String      @id @default(cuid())
+  contentId  String
+  locale     String      @db.VarChar(5)
+  title      String
+  summary    String?
+  body       String?     @db.Text
+  altText    String?
+  authorName String?
+  content    ContentItem @relation(fields: [contentId], references: [id], onDelete: Cascade)
 
   @@unique([contentId, locale])
   @@index([locale])
 }
 
 model MediaAsset {
-  id          String         @id @default(cuid())
-  storageKey  String         @unique
-  publicUrl   String
-  mimeType    String
-  sizeBytes   Int
-  width       Int?
-  height      Int?
-  altText     String?
-  caption     String?
-  createdAt   DateTime       @default(now())
-  relations   ContentMedia[]
+  id         String         @id @default(cuid())
+  storageKey String         @unique
+  publicUrl  String
+  mimeType   String
+  sizeBytes  Int
+  width      Int?
+  height     Int?
+  altText    String?
+  caption    String?
+  createdAt  DateTime       @default(now())
+  relations  ContentMedia[]
 }
 
 model ContentMedia {
@@ -141,41 +142,41 @@ model ContentMedia {
 }
 
 model KnowledgeEntry {
-  id          String                    @id @default(cuid())
-  isActive    Boolean                   @default(false)
-  source      String?
-  createdAt   DateTime                  @default(now())
-  updatedAt   DateTime                  @updatedAt
+  id           String                 @id @default(cuid())
+  isActive     Boolean                @default(false)
+  source       String?
+  createdAt    DateTime               @default(now())
+  updatedAt    DateTime               @updatedAt
   translations KnowledgeTranslation[]
 
   @@index([isActive, updatedAt])
 }
 
 model KnowledgeTranslation {
-  id        String         @id @default(cuid())
-  entryId   String
-  locale    String         @db.VarChar(5)
-  question  String
-  answer    String         @db.Text
-  entry     KnowledgeEntry @relation(fields: [entryId], references: [id], onDelete: Cascade)
+  id       String         @id @default(cuid())
+  entryId  String
+  locale   String         @db.VarChar(5)
+  question String
+  answer   String         @db.Text
+  entry    KnowledgeEntry @relation(fields: [entryId], references: [id], onDelete: Cascade)
 
   @@unique([entryId, locale])
   @@index([locale])
 }
 
 model Lead {
-  id            String          @id @default(cuid())
-  name          String
-  email         String?
-  phone         String?
-  service       String?
+  id              String           @id @default(cuid())
+  name            String
+  email           String?
+  phone           String?
+  service         String?
   projectLocation String?
-  budget        String?
-  projectDetails Json?
-  status        LeadStatus      @default(NEW)
-  createdAt     DateTime        @default(now())
-  updatedAt     DateTime        @updatedAt
-  conversations Conversation[]
+  budget          String?
+  projectDetails  Json?
+  status          LeadStatus       @default(NEW)
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  conversations   Conversation[]
   privacyConsents PrivacyConsent[]
 
   @@index([status, createdAt])
@@ -224,14 +225,14 @@ model PrivacyConsent {
 }
 
 model IntegrationConfig {
-  id            String   @id @default(cuid())
-  key           String   @unique
-  settings      Json
-  secretEnvKey  String?
-  encryptedSecret String? @db.Text
-  secretIv      String? @db.VarChar(24)
-  secretAuthTag String? @db.VarChar(32)
-  updatedAt     DateTime @updatedAt
+  id              String   @id @default(cuid())
+  key             String   @unique
+  settings        Json
+  secretEnvKey    String?
+  encryptedSecret String?  @db.Text
+  secretIv        String?  @db.VarChar(24)
+  secretAuthTag   String?  @db.VarChar(32)
+  updatedAt       DateTime @updatedAt
 }
 
 model AIServiceRoute {
@@ -242,16 +243,16 @@ model AIServiceRoute {
 }
 
 model AIUsageRecord {
-  id                String   @id @default(cuid())
-  service           String   @db.VarChar(24)
-  provider          String   @db.VarChar(32)
-  model             String   @db.VarChar(160)
-  inputTokens       Int      @default(0)
-  outputTokens      Int      @default(0)
-  estimatedCostUsd  Float?
-  durationMs        Int
-  succeeded         Boolean
-  createdAt         DateTime @default(now())
+  id               String   @id @default(cuid())
+  service          String   @db.VarChar(24)
+  provider         String   @db.VarChar(32)
+  model            String   @db.VarChar(160)
+  inputTokens      Int      @default(0)
+  outputTokens     Int      @default(0)
+  estimatedCostUsd Float?
+  durationMs       Int
+  succeeded        Boolean
+  createdAt        DateTime @default(now())
 
   @@index([service, createdAt])
   @@index([provider, createdAt])

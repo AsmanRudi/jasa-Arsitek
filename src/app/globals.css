@@ -626,3 +626,70 @@ body .renovation-pain .renovation-pain-grid span{color:#E8B88C}
 body .about-principle-list article>span,body .legal-sections section>span{color:#59645B}
 body .renovation-footer .renovation-footer-bottom a{color:#F7F5EF}
 body .admin-login-shell .admin-brand-name small,body .admin-login-shell .admin-preview-note{color:#59645B}
+
+/* Full-bleed architectural introduction for the services page. */
+.services-page{max-width:none;padding:0 0 110px}
+.services-page .service-page-hero{position:relative;isolation:isolate;display:flex;align-items:center;width:100%;height:min(820px,calc(100svh - 78px));min-height:620px;padding:clamp(64px,9vw,126px) clamp(28px,8vw,148px);overflow:hidden;border:0;color:#fff;background:#20332C}
+.service-page-hero-image{z-index:-2;object-fit:cover;object-position:center 54%;filter:saturate(.8)}
+.service-page-hero-overlay{position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(16,27,22,.84) 0%,rgba(16,27,22,.65) 38%,rgba(16,27,22,.24) 76%,rgba(16,27,22,.14) 100%)}
+.service-page-hero-copy{position:relative;z-index:0;width:min(880px,100%)}
+.service-page-hero .eyebrow{color:#F1BD91}
+.services-page .service-page-hero h1{max-width:850px;margin:24px 0 20px;color:#fff;font-family:var(--font-open-sans),Arial,Helvetica,sans-serif;font-size:clamp(44px,6vw,78px);font-weight:600;line-height:1.06;letter-spacing:-.04em}
+.services-page .service-page-hero-copy>p:last-child{max-width:620px;margin:0;color:rgba(255,255,255,.92);font-size:18px!important;line-height:1.65!important}
+.services-page .service-detail-grid{width:min(1200px,calc(100% - 2 * clamp(24px,7vw,110px)));margin:74px auto 0}
+@media(max-width:760px){.services-page{padding-bottom:58px}.services-page .service-page-hero{height:auto;min-height:620px;padding:64px 24px}.service-page-hero-image{object-position:58% center}.service-page-hero-overlay{background:linear-gradient(90deg,rgba(16,27,22,.78),rgba(16,27,22,.42)),linear-gradient(0deg,rgba(16,27,22,.3),transparent 65%)}.services-page .service-page-hero h1{font-size:clamp(40px,11vw,58px)}.services-page .service-page-hero-copy>p:last-child{font-size:16px!important}.services-page .service-detail-grid{width:calc(100% - 40px);margin-top:42px}}
+
+/* Full-bleed architectural image for the renovation pricing introduction. */
+.renovation-pricing-page{padding-top:0}
+.pricing-page-intro{position:relative;isolation:isolate;width:calc(100% + 16vw);max-width:none;min-height:390px;margin:0 0 0 -8vw;padding:76px max(24px,calc((100vw - 1200px)/2)) 60px;overflow:hidden;border:0;color:#fff;background:#20332C}
+.pricing-page-intro-background{position:absolute;z-index:-1;inset:0}
+.pricing-page-intro-background::after{position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,27,22,.84),rgba(16,27,22,.68) 36%,rgba(16,27,22,.28) 73%,rgba(16,27,22,.16)),linear-gradient(0deg,rgba(16,27,22,.32),transparent 58%);content:""}
+.pricing-page-intro-image{object-fit:cover;object-position:center 52%;filter:saturate(.78)}
+.pricing-page-intro>div:not(.pricing-page-intro-background){position:relative;z-index:0;grid-column:1;grid-row:1}
+.pricing-page-intro>p{position:relative;z-index:0;grid-column:2;grid-row:1}
+.pricing-page-intro .renovation-kicker{color:#F1BD91}
+.pricing-page-intro h1{color:#fff}
+.pricing-page-intro>p{color:rgba(255,255,255,.94)}
+@media(max-width:760px){.renovation-pricing-page{padding-right:22px;padding-left:22px}.pricing-page-intro{width:calc(100% + 44px);min-height:440px;padding:76px 24px 42px;margin-left:-22px;grid-template-columns:1fr;gap:18px}.pricing-page-intro>div:not(.pricing-page-intro-background){grid-column:1;grid-row:1}.pricing-page-intro>p{grid-column:1;grid-row:2;max-width:520px}.pricing-page-intro-image{object-position:56% center}.pricing-page-intro-background::after{background:linear-gradient(90deg,rgba(16,27,22,.78),rgba(16,27,22,.42)),linear-gradient(0deg,rgba(16,27,22,.36),transparent 65%)}.pricing-page-intro h1{font-size:clamp(38px,10vw,52px)}}
+
+/* Full-bleed architectural image for the PBG / SLF introduction. */
+.pbg-slf-page{padding-top:0}
+.pbg-slf-hero{position:relative;isolation:isolate;overflow:hidden;width:auto;max-width:none;margin:0 clamp(-88px,-5vw,-24px);padding:75px clamp(24px,5vw,88px) 64px;min-height:520px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;border:0;color:#fff;background:#20332c}
+.pbg-slf-hero-background{position:absolute;z-index:-1;inset:0}
+.pbg-slf-hero-background::after{position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,27,22,.82),rgba(16,27,22,.66) 40%,rgba(16,27,22,.26) 78%),linear-gradient(0deg,rgba(16,27,22,.34),transparent 62%);content:""}
+.pbg-slf-hero-image{object-fit:cover;object-position:center 48%;filter:saturate(.78)}
+.pbg-slf-hero>*:not(.pbg-slf-hero-background){position:relative;z-index:0}
+.pbg-slf-hero .eyebrow{color:#f1bd91}
+.pbg-slf-hero h1{color:#fff}
+.pbg-slf-hero>p:not(.eyebrow){color:rgba(255,255,255,.94)}
+.pbg-slf-hero .button-dark{background:#f7f5ef;color:#20332c}
+@media(max-width:760px){.pbg-slf-page{padding:0 22px 58px}.pbg-slf-hero{min-height:500px;margin-right:-22px;margin-left:-22px;padding:52px 22px 48px}.pbg-slf-hero-image{object-position:56% center}.pbg-slf-hero-background::after{background:linear-gradient(90deg,rgba(16,27,22,.78),rgba(16,27,22,.44)),linear-gradient(0deg,rgba(16,27,22,.4),transparent 68%)}}
+
+/* Limestone and sage wash with a restrained terracotta edge. */
+.site-header.renovation-header{background:linear-gradient(105deg,#f7f5ef 0%,#f2f0e9 42%,#e6ebe4 100%);border-bottom:1px solid rgba(169,131,84,.32);box-shadow:0 6px 24px rgba(32,51,44,.07);transition:background .25s ease,box-shadow .25s ease}
+.site-header.renovation-header::after{position:absolute;right:0;bottom:0;left:0;height:2px;background:linear-gradient(90deg,rgba(190,83,36,.78),rgba(190,83,36,.18) 36%,rgba(32,51,44,.18) 70%,rgba(32,51,44,.4));content:"";pointer-events:none}
+.site-header.renovation-header:hover{background:linear-gradient(105deg,#f4f1e9 0%,#ecefe8 45%,#dfe7df 100%);box-shadow:0 9px 28px rgba(32,51,44,.1)}
+
+/* Soft floating treatment for the visual cards in the inspiration gallery. */
+.reference-gallery-page .reference-gallery-card{border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 9px 24px rgba(32,51,44,.16);transition:transform .32s cubic-bezier(.2,.7,.2,1),box-shadow .32s cubic-bezier(.2,.7,.2,1)}
+.reference-gallery-page .reference-gallery-image{position:relative;overflow:hidden;border-radius:16px 16px 0 0;transition:transform .55s cubic-bezier(.2,.65,.25,1),filter .35s}
+.reference-gallery-page .reference-gallery-image::after,.renovation-list-page:has(.renovation-image-note) .renovation-list-pair figure>div::after{position:absolute;inset:0;background:linear-gradient(180deg,rgba(32,51,44,0) 48%,rgba(32,51,44,.3) 100%);content:"";pointer-events:none}
+.reference-gallery-page .reference-gallery-card figcaption{padding:14px 16px 15px;border:0}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.reference-gallery-page .reference-gallery-card:hover{transform:translateY(-6px);box-shadow:0 18px 38px rgba(32,51,44,.28)}.reference-gallery-page .reference-gallery-card:hover .reference-gallery-image{transform:scale(1.025);filter:saturate(1.04)}}
+
+/* Match the gallery card treatment on built-work and client-story pages. */
+.renovation-list-page:has(.renovation-image-note) .renovation-list-card{border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 9px 24px rgba(32,51,44,.16);transition:transform .32s cubic-bezier(.2,.7,.2,1),box-shadow .32s cubic-bezier(.2,.7,.2,1)}
+.renovation-list-page:has(.renovation-image-note) .renovation-list-card>a{display:block;height:100%}
+.renovation-list-page:has(.renovation-image-note) .renovation-list-caption{padding:14px 16px 15px;border:0}
+.testimonials-page .testimonial-card{border-radius:16px;box-shadow:0 9px 24px rgba(32,51,44,.16);transition:transform .32s cubic-bezier(.2,.7,.2,1),box-shadow .32s cubic-bezier(.2,.7,.2,1)}
+.testimonials-page .testimonial-card-overlay{background:linear-gradient(180deg,rgba(32,51,44,0) 0%,rgba(32,51,44,.48) 43%,rgba(32,51,44,.94) 100%)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.renovation-list-page:has(.renovation-image-note) .renovation-list-card:hover,.renovation-list-page:has(.renovation-image-note) .renovation-list-card:focus-within{transform:translateY(-6px);box-shadow:0 18px 38px rgba(32,51,44,.28)}.testimonials-page .testimonial-card:hover{transform:translateY(-6px);box-shadow:0 18px 38px rgba(32,51,44,.28)}}
+@media(prefers-reduced-motion:reduce){.renovation-list-page:has(.renovation-image-note) .renovation-list-card,.testimonials-page .testimonial-card{transition:none}}
+
+/* Pricing imagery uses the same forest-green shadow and photo wash. */
+.renovation-pricing-page .pricing-design-sample{border-color:rgba(32,51,44,.2);border-radius:16px;box-shadow:0 9px 24px rgba(32,51,44,.16);transition:transform .32s cubic-bezier(.2,.7,.2,1),box-shadow .32s cubic-bezier(.2,.7,.2,1)}
+.renovation-pricing-page .pricing-design-sample>div{overflow:hidden;background:linear-gradient(135deg,#f7f5ef,#e5ece6)}
+.renovation-pricing-page .pricing-design-sample>div::after{position:absolute;inset:0;background:linear-gradient(180deg,rgba(32,51,44,0) 48%,rgba(32,51,44,.3) 100%);content:"";pointer-events:none}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.renovation-pricing-page .pricing-design-sample:hover{transform:translateY(-6px);box-shadow:0 18px 38px rgba(32,51,44,.28)}}
+.renovation-pricing-page .pricing-page-intro-background::after{background:linear-gradient(90deg,rgba(32,51,44,.84),rgba(32,51,44,.68) 36%,rgba(32,51,44,.28) 73%,rgba(32,51,44,.16)),linear-gradient(0deg,rgba(32,51,44,.32),transparent 58%)}
+@media(max-width:760px){.renovation-pricing-page .pricing-page-intro-background::after{background:linear-gradient(90deg,rgba(32,51,44,.78),rgba(32,51,44,.42)),linear-gradient(0deg,rgba(32,51,44,.36),transparent 65%)}}

@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 
-export const contentKinds = ["RENOVATION", "GALLERY", "TESTIMONIAL"] as const;
+export const contentKinds = ["RENOVATION", "GALLERY", "TESTIMONIAL", "ARTICLE"] as const;
 export const publishStatuses = ["DRAFT", "PUBLISHED", "ARCHIVED"] as const;
 
 export type ContentKind = (typeof contentKinds)[number];

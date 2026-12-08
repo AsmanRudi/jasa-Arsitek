@@ -4,7 +4,7 @@ Checklist ini menyiapkan rilis; mengisi dan menandatangani item tidak melakukan 
 
 ## Konfigurasi pemilik/provider
 
-- [ ] Tetapkan domain kanonis dan `APP_URL`; pastikan canonical, hreflang, sitemap, dan robots mengarah ke domain itu.
+- [ ] Tetapkan domain kanonis melalui `APP_URL` (atau verifikasi `VERCEL_PROJECT_PRODUCTION_URL` pada Vercel); pastikan canonical, hreflang, sitemap, dan robots mengarah ke domain itu. Tanpa origin tepercaya, aplikasi tidak menerbitkan sitemap dengan domain contoh.
 - [ ] Siapkan PostgreSQL production terpisah dari lokal/preview; simpan `DATABASE_URL` sebagai secret provider.
 - [ ] Verifikasi koneksi dari runtime, TLS yang diwajibkan provider, pool koneksi, izin least-privilege, dan jalur migrasi.
 - [ ] Siapkan `SESSION_SECRET` dengan entropy kuat dan secret terpisah untuk tiap environment; buat Super Admin melalui bootstrap aman.

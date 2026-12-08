@@ -35,6 +35,7 @@ const testUserIds = [testUserId];
 const testRoleIds = [];
 const testEntityIds = [];
 const uploadedUrls = [];
+const pageSnapshots = new Map();
 let cookie = "";
 
 function report(name) {
@@ -234,11 +235,24 @@ async function main() {
   await postJson("/api/admin/content", invalidConsent, 422);
   report("CMS search, status filter, pagination, and testimonial consent validation");
 
-  const gallerySlug = `${prefix}-gallery`;
-  const gallery = await postJson("/api/admin/content", contentPayload("GALLERY", gallerySlug, "Galeri QA", "PUBLISHED", uploaded.body.url), 201);
-  testEntityIds.push(gallery.body.item.id);
-  const galleryPage = await fetch(new URL("/id/gallery", baseUrl));
-  assert.equal(galleryPage.status, 200); assert.match(await galleryPage.text(), /Galeri QA/);
+  const galleryRecords = [];
+  for (let index = 1; index <= 11; index += 1) {
+    const payload = contentPayload("GALLERY", `${prefix}-gallery-${index}`, `Galeri QA ${index}`, "PUBLISHED", uploaded.body.url);
+    payload.sortOrder = index;
+    const gallery = await postJson("/api/admin/content", payload, 201);
+    galleryRecords.push(gallery.body.item.id);
+    testEntityIds.push(gallery.body.item.id);
+  }
+  const galleryDbCount = await db.query('SELECT COUNT(*)::int AS count FROM "ContentItem" WHERE "id" = ANY($1::text[]) AND "kind" = \'GALLERY\' AND "status" = \'PUBLISHED\'', [galleryRecords]);
+  assert.equal(galleryDbCount.rows[0].count, 11, "All QA gallery records must be persisted in PostgreSQL");
+  const galleryPageOne = await fetch(new URL("/id/gallery?page=1", baseUrl));
+  const galleryPageTwo = await fetch(new URL("/id/gallery?page=2", baseUrl));
+  const [galleryHtmlOne, galleryHtmlTwo] = await Promise.all([galleryPageOne.text(), galleryPageTwo.text()]);
+  assert.equal(galleryPageOne.status, 200); assert.equal(galleryPageTwo.status, 200);
+  assert.match(galleryHtmlOne, /Galeri QA 1/); assert.match(galleryHtmlTwo, /Galeri QA 11/);
+  // The page metadata includes "visual concepts" even when only uploaded cards are shown.
+  // Assert against the rendered concept-card markup instead of the document-wide SEO text.
+  assert.doesNotMatch(galleryHtmlOne, /class="reference-gallery-image" role="img"/);
   const testimonialSlug = `${prefix}-testimonial`;
   const testimonial = await postJson("/api/admin/content", contentPayload("TESTIMONIAL", testimonialSlug, "Cerita QA", "PUBLISHED"), 201);
   testEntityIds.push(testimonial.body.item.id);
@@ -251,6 +265,57 @@ async function main() {
   const archivedItem = await db.query('SELECT "status" FROM "ContentItem" WHERE "id" = $1', [fallbackResult.body.item.id]);
   assert.equal(archivedItem.rows[0].status, "ARCHIVED");
   report("content archive action");
+
+  const articleIds = [];
+  for (let index = 1; index <= 3; index += 1) {
+    const articlePayload = contentPayload("ARTICLE", `${prefix}-article-${index}`, `Artikel QA ${index}`, index < 3 ? "PUBLISHED" : "DRAFT");
+    articlePayload.category = "Perencanaan QA";
+    articlePayload.sourceTranslation.body = `Paragraf pertama artikel ${index}.\n\nParagraf kedua artikel ${index}.`;
+    articlePayload.englishTranslation.body = `First paragraph article ${index}.\n\nSecond paragraph article ${index}.`;
+    const article = await postJson("/api/admin/content", articlePayload, 201);
+    articleIds.push(article.body.item.id); testEntityIds.push(article.body.item.id);
+  }
+  const articleCount = await db.query('SELECT COUNT(*)::int AS total FROM "ContentItem" WHERE "id" = ANY($1::text[]) AND "kind" = \'ARTICLE\'', [articleIds]);
+  assert.equal(articleCount.rows[0].total, 3);
+  const updatedArticlePayload = contentPayload("ARTICLE", `${prefix}-article-1`, "Artikel QA Diubah", "PUBLISHED");
+  updatedArticlePayload.sourceTranslation.body = "Paragraf yang sudah diubah.";
+  await request(`/api/admin/content/${articleIds[0]}`, { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify(updatedArticlePayload) }, 200);
+  const articleIdPage = await fetch(new URL("/id/insights", baseUrl));
+  const articleEnPage = await fetch(new URL("/en/insights", baseUrl));
+  const [articleIdHtml, articleEnHtml] = await Promise.all([articleIdPage.text(), articleEnPage.text()]);
+  assert.match(articleIdHtml, /Artikel QA Diubah/); assert.match(articleEnHtml, /English Artikel QA Diubah/);
+  assert.doesNotMatch(articleIdHtml, new RegExp(`${prefix}-article-3`));
+  const articleDetail = await fetch(new URL(`/id/insights/${prefix}-article-1`, baseUrl));
+  assert.equal(articleDetail.status, 200); assert.match(await articleDetail.text(), /Paragraf yang sudah diubah/);
+  await request(`/api/admin/content/${articleIds[1]}`, { method: "DELETE" }, 200);
+  report("article CMS create, database persistence, update, publish/draft visibility, localized list/detail, and archive");
+
+  for (const locale of ["id", "en"]) {
+    const snapshot = await db.query('SELECT "content" FROM "SitePageContent" WHERE "pageKey" = \'footer\' AND "locale" = $1', [locale]);
+    pageSnapshots.set(`footer:${locale}`, snapshot.rows[0]?.content ?? null);
+    const label = locale === "id" ? "Footer QA Padang" : "QA Footer Padang";
+    await request("/api/admin/pages", { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify({ pageKey: "footer", locale, content: { ...(snapshot.rows[0]?.content ?? {}), contactTitle: label } }) }, 200);
+    const stored = await db.query('SELECT "content" FROM "SitePageContent" WHERE "pageKey" = \'footer\' AND "locale" = $1', [locale]);
+    assert.equal(stored.rows[0].content.contactTitle, label);
+    const publicFooter = await fetch(new URL(`/${locale}`, baseUrl));
+    assert.match(await publicFooter.text(), new RegExp(label));
+  }
+  report("footer CMS ID/EN save, PostgreSQL persistence, and public rendering");
+
+  for (const locale of ["id", "en"]) {
+    const snapshot = await db.query('SELECT "content" FROM "SitePageContent" WHERE "pageKey" = \'pricing\' AND "locale" = $1', [locale]);
+    pageSnapshots.set(`pricing:${locale}`, snapshot.rows[0]?.content ?? null);
+    const label = locale === "id" ? `Harga QA ${prefix}` : `QA Pricing ${prefix}`;
+    const content = { ...(snapshot.rows[0]?.content ?? {}), "hero.title": label, "technical.1.1": `${label} · Denah` };
+    await request("/api/admin/pages", { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify({ pageKey: "pricing", locale, content }) }, 200);
+    const stored = await db.query('SELECT "content" FROM "SitePageContent" WHERE "pageKey" = \'pricing\' AND "locale" = $1', [locale]);
+    assert.equal(stored.rows[0].content["technical.1.1"], `${label} · Denah`);
+    const publicPage = await fetch(new URL(`/${locale}/pricing`, baseUrl));
+    assert.equal(publicPage.status, 200);
+    const html = await publicPage.text();
+    assert.match(html, new RegExp(label));
+  }
+  report("pricing page CMS ID/EN section fields, PostgreSQL persistence, and public rendering");
 
   const knowledgePayload = {
     source: `QA ${prefix} knowledge`, isActive: true,
@@ -321,6 +386,11 @@ async function cleanup() {
   if (!dbConnected) return;
   await db.query("BEGIN");
   try {
+    for (const [pageLocale, content] of pageSnapshots) {
+      const [pageKey, locale] = pageLocale.split(":");
+      if (content === null) await db.query('DELETE FROM "SitePageContent" WHERE "pageKey" = $1 AND "locale" = $2', [pageKey, locale]);
+      else await db.query('UPDATE "SitePageContent" SET "content" = $3 WHERE "pageKey" = $1 AND "locale" = $2', [pageKey, locale, JSON.stringify(content)]);
+    }
     await db.query('DELETE FROM "AuditLog" WHERE "entityId" = ANY($1::text[]) OR "userId" = ANY($2::text[])', [testEntityIds, testUserIds]);
     await db.query('DELETE FROM "Conversation" WHERE "summary" = $1 OR "leadId" IN (SELECT "id" FROM "Lead" WHERE "email" = $2)', [prefix, testEmail]);
     await db.query('DELETE FROM "Lead" WHERE "email" = $1', [testEmail]);

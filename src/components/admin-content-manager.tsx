@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState, type FormEvent } from "react";
 import Image from "next/image";
 import { Archive, ArrowDown, Check, ImagePlus, Pencil, RefreshCw, Search, X } from "lucide-react";
 
-type Kind = "RENOVATION" | "GALLERY" | "TESTIMONIAL";
+type Kind = "RENOVATION" | "GALLERY" | "TESTIMONIAL" | "ARTICLE";
 type Translation = { locale: "id" | "en"; title: string; summary: string | null; body: string | null; altText: string | null; authorName: string | null };
 type ImageRelation = { position: number; media: { publicUrl: string; altText: string | null; caption: string | null } };
 type ContentItem = {
@@ -25,6 +25,7 @@ const sectionTitles: Record<Kind, string> = {
   RENOVATION: "Portofolio desain renovasi",
   GALLERY: "Galeri studio",
   TESTIMONIAL: "Testimoni klien",
+  ARTICLE: "Artikel insight",
 };
 
 function getTranslation(item: ContentItem | undefined, locale: "id" | "en") {
@@ -175,7 +176,7 @@ export function AdminContentManager({ kind, locale, translationEnabled }: Props)
         <div>
           <p className="admin-kicker">PENGELOLAAN KONTEN</p>
           <h2>{sectionTitles[kind]}</h2>
-          <p>Isi satu kali dalam Bahasa Indonesia. Sistem membuat versi English otomatis bila layanan terjemahan tersedia.</p>
+          <p>{kind === "ARTICLE" ? "Tulis artikel dalam Bahasa Indonesia. Ringkasan tampil di daftar artikel; pisahkan isi artikel menjadi paragraf baru." : "Isi satu kali dalam Bahasa Indonesia. Sistem membuat versi English otomatis bila layanan terjemahan tersedia."}</p>
         </div>
         <button type="button" className="admin-cms-refresh" onClick={() => void loadItems()} disabled={loading} aria-label="Muat ulang konten">
           <RefreshCw size={16} /> Muat ulang
@@ -199,7 +200,7 @@ export function AdminContentManager({ kind, locale, translationEnabled }: Props)
           <label>Slug<input name="slug" required pattern="[a-z0-9]+(?:-[a-z0-9]+)*" maxLength={120} defaultValue={editing?.slug ?? ""} onBlur={(event) => { if (!event.currentTarget.value) event.currentTarget.value = makeSlug(String(new FormData(event.currentTarget.form ?? undefined).get("titleId") ?? "")); }} placeholder="rumah-tropis-padang" /></label>
           <label>Kategori<input name="category" maxLength={80} defaultValue={editing?.category ?? ""} placeholder="Renovasi rumah · Padang" /></label>
           <label>Ringkasan (Bahasa Indonesia)<input name="summaryId" maxLength={500} defaultValue={getTranslation(editing, "id")?.summary ?? ""} /></label>
-          <label className="admin-cms-wide">Deskripsi (Bahasa Indonesia)<textarea name="bodyId" maxLength={15000} rows={4} defaultValue={getTranslation(editing, "id")?.body ?? ""} /></label>
+          <label className="admin-cms-wide">{kind === "ARTICLE" ? "Isi artikel (Bahasa Indonesia)" : "Deskripsi (Bahasa Indonesia)"}<textarea name="bodyId" maxLength={15000} rows={kind === "ARTICLE" ? 10 : 4} defaultValue={getTranslation(editing, "id")?.body ?? ""} /></label>
           {kind === "TESTIMONIAL" && <>
             <label className="admin-cms-wide">Nama klien<input name="authorId" maxLength={120} defaultValue={getTranslation(editing, "id")?.authorName ?? ""} /></label>
           </>}

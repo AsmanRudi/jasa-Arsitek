@@ -5,6 +5,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { Open_Sans } from "next/font/google";
 import { routing } from "@/i18n/routing";
+import { getPublicSiteUrl } from "@/lib/site-url";
 import "../globals.css";
 
 const openSans = Open_Sans({
@@ -14,7 +15,7 @@ const openSans = Open_Sans({
   variable: "--font-open-sans",
 });
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.APP_URL || "https://ruangreka.example"),
+  metadataBase: getPublicSiteUrl(),
   title: { default: "Ruang Arsitek | Architecture, Interiors & Renovation", template: "%s | Ruang Arsitek" },
   description: "Architecture, interior design, renovation, and construction support shaped around how people use their spaces.",
   applicationName: "Ruang Arsitek",
