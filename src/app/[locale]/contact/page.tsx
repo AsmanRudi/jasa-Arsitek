@@ -4,6 +4,7 @@ import { MapPin, MessageCircle } from "lucide-react";
 import { PublicPageFrame } from "@/components/public-page-frame";
 import { getWhatsAppContactHref } from "@/components/whatsapp-contact";
 import { getPublicPageCopy } from "@/lib/public-content";
+import { siteImages } from "@/features/public/site-images";
 
 export const dynamic = "force-dynamic";
 
@@ -34,7 +35,7 @@ export default async function ContactPage({ params }: ContactPageProps) {
       </section>
       <section className="contact-profile" aria-labelledby="contact-profile-title">
         <div className="contact-profile-image">
-          <Image src="/images/home-benefit-premium.webp" alt={id ? "Visual konsep rumah modern Ruang Arsitek" : "Ruang Arsitek modern home design concept"} fill sizes="(max-width: 700px) 100vw, 32vw"/>
+          <Image src={siteImages.contact} alt={id ? "Rumah modern dengan taman tropis" : "Modern home with a tropical garden"} fill sizes="(max-width: 700px) 100vw, 32vw"/>
         </div>
         <div className="contact-profile-copy">
           <p className="eyebrow">{copy["contact.profileKicker"] || "RUANG ARSITEK / STUDIO"}</p>

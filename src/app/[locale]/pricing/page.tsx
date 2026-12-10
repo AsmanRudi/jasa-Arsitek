@@ -4,6 +4,7 @@ import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { PublicPageFrame } from "@/components/public-page-frame";
 import { getPublicPageCopy } from "@/lib/public-content";
+import { siteImages } from "@/features/public/site-images";
 
 export const dynamic = "force-dynamic";
 
@@ -135,7 +136,7 @@ export default async function PricingPage({ params }: PageProps) {
   return <PublicPageFrame locale={lang}><main className="public-page renovation-pricing-page">
     <header className="pricing-page-intro">
       <div className="pricing-page-intro-background" aria-hidden="true">
-        <Image className="pricing-page-intro-image" src="/images/pricing-exterior-3d-visual-concept.png" alt="" fill priority sizes="100vw" />
+        <Image className="pricing-page-intro-image" src={siteImages.pricing.hero} alt="" fill priority sizes="100vw" />
       </div>
       <div><p className="renovation-kicker">{t("hero.kicker", id ? "RENCANA BIAYA RENOVASI" : "RENOVATION DESIGN FEES")}</p><h1>{t("hero.title", id ? "Harga jasa desain renovasi rumah" : "Home renovation design fees")}</h1></div>
       <p>{t("hero.description", id ? "Lihat kisaran biaya dan lingkup desain untuk merencanakan renovasi dengan lebih tenang." : "Explore design fee ranges and scope to plan your renovation with clarity.")}</p>
@@ -153,13 +154,13 @@ export default async function PricingPage({ params }: PageProps) {
         <ol className="renovation-inclusion-list">{inclusions.map((item, i)=><li key={item.id}><span>{String(i+1).padStart(2,"0")}</span>{copy[`deliverables.${i + 1}`] || item[lang]}</li>)}</ol>
         <div className="pricing-design-samples">
           {[
-            { src: "/images/pricing-floor-plan-concept.png", title: ["4. Gambar Teknis Arsitektur", "4. Architectural Drawings"], caption: ["Contoh denah lantai dasar", "Sample ground-floor plan"], alt: ["Ilustrasi denah teknis rumah dua lantai", "Illustrative technical floor plan of a two-storey house"] },
-            { src: "/images/pricing-3d-model-concept.png", title: ["5. Model 3D Arsitektur", "5. Architectural 3D Model"], caption: ["Dua sudut pandang model konsep rumah", "Two views of a residential concept model"], alt: ["Dua tampilan model 3D konsep rumah modern", "Two views of a modern house 3D concept model"] },
-            { src: "/images/pricing-exterior-3d-visual-concept.png", title: ["6. Visual Eksterior 3D", "6. 3D Exterior Visual"], caption: ["Contoh visual model rumah dengan lingkungan", "Sample house model visualized with its setting"], alt: ["Visual eksterior 3D konsep rumah dengan taman tropis", "3D exterior concept of a house in a tropical garden"] },
-            { src: "/images/pricing-final-visual-concept.png", title: ["7. Visual Final", "7. Final Visual"], caption: ["Dua sudut pandang hasil render akhir", "Two viewpoints of the final architectural render"], alt: ["Dua render final konsep rumah modern tropis", "Two final renders of a modern tropical house concept"] },
+            { src: siteImages.pricing.floorPlan, title: ["4. Gambar Teknis Arsitektur", "4. Architectural Drawings"], caption: ["Contoh denah ruang rapat, ruang duduk, dan musala", "Sample meeting room, sitting area, and prayer room plan"], alt: ["Denah Mini Aula Polada berisi ruang rapat, ruang duduk, musala, dan ukuran bangunan", "Mini Aula Polada floor plan with a meeting room, sitting area, prayer room, and dimensions"] },
+            { src: siteImages.pricing.model, title: ["5. Model 3D Arsitektur", "5. Architectural 3D Model"], caption: ["Visual rumah, kolam, dan halaman dari atas", "Aerial view of a home, pool, and garden"], alt: ["Model 3D rumah tampak atas dengan kolam renang, area parkir, dan halaman", "Aerial 3D home model with a swimming pool, parking area, and garden"] },
+            { src: siteImages.pricing.exterior, title: ["6. Visual Eksterior 3D", "6. 3D Exterior Visual"], caption: ["Visual fasad hunian Genery Residence tipe 75", "Genery Residence type 75 facade visualization"], alt: ["Fasad Genery Residence tipe 75 dengan atap gelap dan aksen horizontal kuning", "Genery Residence type 75 facade with a dark roof and yellow horizontal accent"] },
+            { src: siteImages.pricing.final, title: ["7. Visual Final", "7. Final Visual"], caption: ["Visual hunian A-frame dengan bukaan kaca dan tanaman tropis", "A-frame home visualization with glazed openings and tropical planting"], alt: ["Fasad hunian A-frame dengan bukaan kaca tinggi, aksen kayu, dan pohon palem", "A-frame home facade with tall glazed openings, timber accents, and palm trees"] },
           ].map((sample, index) => <figure className={`pricing-design-sample${index === 2 ? " pricing-design-sample-exterior" : ""}${index === 3 ? " pricing-design-sample-final" : ""}`} key={sample.src}><figcaption><strong>{t(`samples.${index + 1}.title`, sample.title[id ? 0 : 1])}</strong><span>{t(`samples.${index + 1}.caption`, sample.caption[id ? 0 : 1])}</span></figcaption><div><Image src={sample.src} alt={sample.alt[id ? 0 : 1]} fill sizes="(max-width: 760px) 100vw, 88vw"/></div></figure>)}
         </div>
-        <p className="renovation-list-note">{t("deliverables.note", id ? "Semua gambar dibuat sebagai ilustrasi konsep untuk presentasi. Gambar denah bukan dokumen konstruksi atau gambar kerja untuk pelaksanaan, dan render bukan dokumentasi proyek terbangun." : "All images are concept illustrations for presentation. The floor plan is not a construction document or executable working drawing, and the renders are not documentation of a completed project.")}</p>
+        <p className="renovation-list-note">{t("deliverables.note", id ? "Gambar pilihan dari arsip desain Ruang Arsitek sebagai contoh visual. Gambar denah ini bukan dokumen konstruksi atau gambar kerja untuk pelaksanaan." : "Selected images from the Ruang Arsitek design archive are shown as visual examples. The floor plan is not a construction document or executable working drawing.")}</p>
       </div>
     </section>
 

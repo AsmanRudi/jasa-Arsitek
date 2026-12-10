@@ -18,7 +18,7 @@ export function ScrollReveal({ children, className = "", delay = 0 }: { children
         node.classList.add("is-visible");
         observer.unobserve(node);
       }
-    }, { threshold: 0.12, rootMargin: "0px 0px -36px 0px" });
+    }, { threshold: 0, rootMargin: `${window.innerHeight}px 0px ${window.innerHeight}px 0px` });
     observer.observe(node);
     return () => observer.disconnect();
   }, []);

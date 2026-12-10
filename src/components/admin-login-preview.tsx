@@ -5,6 +5,7 @@ import { ArrowRight, Eye, EyeOff, KeyRound } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { BrandMark } from "@/components/brand-mark";
+import { siteImages } from "@/features/public/site-images";
 
 export function AdminLoginPreview({ locale }: { locale: string }) {
   const [showPassword, setShowPassword] = useState(false);
@@ -49,7 +50,7 @@ export function AdminLoginPreview({ locale }: { locale: string }) {
           <p className="admin-kicker">RUANG ARSITEK · STUDIO CONSOLE</p>
           <h1>Setiap ruang hebat dimulai dari rencana yang jelas.</h1>
           <p>Kelola portofolio, galeri, cerita klien, dan percakapan calon klien dari satu tempat.</p>
-          <div className="admin-login-art"><Image src="/images/home-benefit-premium.webp" alt="" fill priority sizes="(max-width: 760px) 100vw, 48vw" /></div>
+          <div className="admin-login-art"><Image src={siteImages.admin.featured} alt="" fill priority sizes="(max-width: 760px) 100vw, 48vw" /></div>
           <div className="admin-login-footnote"><span>01 / RUANG ARSITEK</span><span>DESIGN WITH INTENTION</span></div>
         </section>
         <section className="admin-login-card">

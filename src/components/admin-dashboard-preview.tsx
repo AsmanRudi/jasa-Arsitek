@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { siteImages } from "@/features/public/site-images";
 import {
   Activity,
   ArrowDownRight,
@@ -77,9 +78,9 @@ type Props = {
 };
 
 const demoProjects: DashboardProject[] = [
-  { name: "Rumah Tropis di Padang", type: "Renovasi · Padang", state: "Terbit", image: "/images/portfolio-tropical-renovation-concept.png", changedAt: "Hari ini" },
-  { name: "Rumah Keluarga Senja", type: "Arsitektur · Bukittinggi", state: "Konsep", image: "/images/home-benefit-premium.webp", changedAt: "2 hari lalu" },
-  { name: "Hunian Taman Rindang", type: "Interior · Pariaman", state: "Terbit", image: "/images/home-benefit-style.webp", changedAt: "3 hari lalu" },
+  { name: "Genery Residence · Tipe 75", type: "Visual fasad hunian", state: "Terbit", image: siteImages.admin.featured, changedAt: "Hari ini" },
+  { name: "Kamar tidur modern", type: "Referensi desain interior", state: "Konsep", image: siteImages.admin.interior, changedAt: "2 hari lalu" },
+  { name: "Rumah dua lantai · Fasad", type: "Referensi arsitektur", state: "Terbit", image: siteImages.admin.garden, changedAt: "3 hari lalu" },
 ];
 
 const navigation = [

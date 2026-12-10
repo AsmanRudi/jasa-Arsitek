@@ -5,6 +5,7 @@ import { hasUsableAIProvider } from "@/lib/ai-providers";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { adminSessionCookie, readAdminSession } from "@/lib/admin-session";
+import { siteImages } from "@/features/public/site-images";
 
 export const metadata: Metadata = { title: "Admin Studio", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
@@ -80,7 +81,7 @@ export default async function AdminDashboardPage({ params }: { params: Promise<{
           name: translation?.title ?? content.slug,
           type: content.category ?? "Studio Ruang Arsitek",
           state: content.status === "PUBLISHED" ? "Terbit" : "Konsep",
-          image: content.media[0]?.media.publicUrl ?? "/images/portfolio-tropical-renovation-concept.png",
+          image: content.media[0]?.media.publicUrl ?? siteImages.admin.featured,
           changedAt: new Intl.DateTimeFormat(locale === "en" ? "en-US" : "id-ID", { dateStyle: "medium" }).format(content.updatedAt),
         };
       }),

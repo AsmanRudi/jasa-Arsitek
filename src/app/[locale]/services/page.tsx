@@ -5,6 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 import { PublicPageFrame } from "@/components/public-page-frame";
 import { getServices } from "@/features/public/services";
 import { getPublicPageCopy } from "@/lib/public-content";
+import { siteImages } from "@/features/public/site-images";
 
 export const dynamic = "force-dynamic";
 
@@ -30,7 +31,7 @@ export default async function ServicesPage({ params }: ServicesPageProps) {
         <section className="public-page-hero service-page-hero">
           <Image
             className="service-page-hero-image"
-            src="/images/home-benefit-style.webp"
+            src={siteImages.servicesHero}
             alt=""
             fill
             priority

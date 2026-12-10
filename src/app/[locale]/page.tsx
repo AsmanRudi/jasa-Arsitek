@@ -2,18 +2,15 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, Check } from "lucide-react";
 import { PublicSiteHeader } from "@/components/public-site-header";
+import { getWhatsAppContactHref } from "@/components/whatsapp-contact";
 import { PublicSiteFooter } from "@/components/public-site-footer";
 import { WhatsAppContact } from "@/components/whatsapp-contact";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { getPublicPageCopy, getPublishedContent } from "@/lib/public-content";
+import { siteImages } from "@/features/public/site-images";
+import { portfolioReferences } from "@/features/public/portfolio-references";
 
 export const dynamic = "force-dynamic";
-
-const projects = [
-  { title: { id: "Rumah dengan Cahaya Alami", en: "A Home Shaped by Daylight" }, location: { id: "Desain hunian · Indonesia", en: "Residential design · Indonesia" }, image: "/images/home-benefit-style.webp" },
-  { title: { id: "Ruang Hidup yang Lebih Terbuka", en: "A More Open Living Space" }, location: { id: "Inspirasi renovasi · Indonesia", en: "Renovation inspiration · Indonesia" }, image: "/images/home-benefit-buildable.webp" },
-  { title: { id: "Fasad Rumah Tropis", en: "A Tropical Home Facade" }, location: { id: "Konsep arsitektur · Indonesia", en: "Architecture concept · Indonesia" }, image: "/images/home-benefit-redesign.webp" },
-];
 
 const renovationServices = [
   {
@@ -37,7 +34,7 @@ const renovationServices = [
 const renovationAdvantages = [
   {
     image: "premium",
-    alt: { id: "Rumah tropis modern dengan material batu alam dan taman rindang", en: "Modern tropical home with natural stone and a leafy garden" },
+    alt: { id: "Fasad rumah klasik bertingkat dengan pilar putih dan pepohonan tropis", en: "Classical multi-storey home facade with white columns and tropical trees" },
     title: { id: "Nuansa istimewa, nyaman untuk keseharian", en: "A distinctive home that feels good every day" },
     paragraphs: [
       { id: "Rumah yang menawan tetap perlu terasa nyaman saat dijalani. Kami merancang suasana, pencahayaan, dan hubungan antarruang agar tampil berkelas tanpa kehilangan rasa hangat.", en: "A beautiful home should feel comfortable to live in. We shape its atmosphere, lighting, and room connections to feel refined without losing warmth." },
@@ -46,7 +43,7 @@ const renovationAdvantages = [
   },
   {
     image: "compact",
-    alt: { id: "Rumah kompak bertingkat di lingkungan perkotaan tropis", en: "Compact multi-storey home in a tropical urban neighborhood" },
+    alt: { id: "Fasad hunian Genery Residence tipe 50 dengan kanopi kuning dan taman depan", en: "Genery Residence type 50 facade with a yellow canopy and front garden" },
     title: { id: "Ruang terasa lega, berapa pun ukuran lahannya", en: "Make every part of your site work harder" },
     paragraphs: [
       { id: "Lahan terbatas bukan berarti pilihan ruang ikut terbatas. Tata letak yang cermat membantu setiap sudut punya fungsi, sirkulasi tetap nyaman, dan cahaya alami bisa masuk.", en: "A smaller site does not have to mean fewer possibilities. A thoughtful layout gives each corner a purpose while keeping movement comfortable and daylight within reach." },
@@ -55,7 +52,7 @@ const renovationAdvantages = [
   },
   {
     image: "style",
-    alt: { id: "Rumah tropis dengan kisi kayu, batu bertekstur, dan halaman hijau", en: "Tropical home with timber screens, textured stone, and a green courtyard" },
+    alt: { id: "Gerbang 7A Residence dengan pagar putih dan tanaman tropis", en: "7A Residence gate with white screens and tropical planting" },
     title: { id: "Gaya yang terasa paling dekat dengan Anda", en: "A design style that feels like you" },
     paragraphs: [
       { id: "Modern tropis, minimalis, klasik, atau perpaduan yang lebih personal—arah desain dibangun dari selera Anda, bukan sekadar mengikuti tren.", en: "Modern tropical, minimal, classic, or a more personal mix—the design direction starts with your taste, not just a passing trend." },
@@ -64,7 +61,7 @@ const renovationAdvantages = [
   },
   {
     image: "redesign",
-    alt: { id: "Pembaruan fasad rumah tropis dengan teras teduh dan aksen terracotta", en: "Updated tropical facade with a shaded porch and terracotta accents" },
+    alt: { id: "Tampak atas interior Taman Indoor dengan tangga dan panel dekoratif geometris", en: "Overhead view of the Taman Indoor with a staircase and geometric decorative panel" },
     title: { id: "Kesempatan menyempurnakan desain sepanjang proses", en: "Room to refine the design as it takes shape" },
     paragraphs: [
       { id: "Gagasan pertama berkembang lewat diskusi. Anda dapat menyampaikan masukan pada tahapan desain yang disepakati agar hasilnya makin mendekati kebutuhan dan bayangan Anda.", en: "The first idea grows through conversation. Share feedback at the agreed design stages so the result moves closer to your needs and vision." },
@@ -73,7 +70,7 @@ const renovationAdvantages = [
   },
   {
     image: "3d",
-    alt: { id: "Visualisasi tiga dimensi rumah modern tropis dengan bentuk dan material realistis", en: "Three-dimensional visualization of a modern tropical home with realistic forms and materials" },
+    alt: { id: "Model 3D rumah tampak atas dengan kolam renang, area parkir, dan halaman", en: "Aerial 3D home model with a swimming pool, parking area, and garden" },
     title: { id: "Bayangkan hasilnya sebelum pekerjaan dimulai", en: "See the design take shape before work begins" },
     paragraphs: [
       { id: "Visual 3D membantu Anda membaca bentuk, warna, material, dan suasana rumah dengan lebih mudah sebelum keputusan desain ditetapkan.", en: "3D visuals make it easier to understand the home’s form, colors, materials, and atmosphere before design decisions are finalized." },
@@ -82,7 +79,7 @@ const renovationAdvantages = [
   },
   {
     image: "buildable",
-    alt: { id: "Rumah keluarga tropis dengan atap lebar, ventilasi silang, dan proporsi praktis", en: "Family home with broad eaves, cross ventilation, and practical proportions" },
+    alt: { id: "Visual rumah dua lantai dengan aksen oranye, pagar, dan area masuk", en: "Two-storey home visualization with orange accents, a boundary wall, and entrance" },
     title: { id: "Rencana yang mempertimbangkan kondisi nyata", en: "Plans shaped around real site conditions" },
     paragraphs: [
       { id: "Arah desain mempertimbangkan ukuran lahan, kondisi bangunan, kebutuhan ruang, dan iklim setempat sejak awal perencanaan.", en: "The design direction considers site dimensions, the existing building, room needs, and local climate from the start." },
@@ -91,7 +88,7 @@ const renovationAdvantages = [
   },
   {
     image: "process",
-    alt: { id: "Model rumah dan sampel material di meja studio arsitektur yang terang", en: "House model and material samples on a bright architecture studio table" },
+    alt: { id: "Interior ruang rapat dengan dinding kayu dan partisi dekoratif", en: "Meeting room interior with timber wall cladding and a decorative partition" },
     title: { id: "Tahapan kerja dan hasil desain jelas sejak awal", en: "A clear process, from the first conversation" },
     paragraphs: [
       { id: "Kebutuhan Anda diterjemahkan menjadi ruang lingkup, urutan kerja, dan hasil desain yang dibicarakan bersama sebelum proyek berjalan.", en: "Your needs are translated into a scope, a sequence of work, and design deliverables to discuss together before the project moves ahead." },
@@ -100,7 +97,7 @@ const renovationAdvantages = [
   },
   {
     image: "guidance",
-    alt: { id: "Rumah modern dengan teras teduh dan taman tropis pada suasana senja", en: "Modern home with a shaded terrace and tropical garden at dusk" },
+    alt: { id: "Fasad rumah A-frame dengan bukaan kaca tinggi dan pohon palem", en: "A-frame home facade with tall glazed openings and palm trees" },
     title: { id: "Ada tempat bertanya saat desain mulai diwujudkan", en: "Support as the design moves toward reality" },
     paragraphs: [
       { id: "Saat pelaksanaan dimulai, pertanyaan tentang gambar dan detail desain dapat dibahas bersama sesuai lingkup pendampingan yang disepakati.", en: "As work begins, questions about drawings and design details can be discussed within the agreed support scope." },
@@ -123,28 +120,32 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       title: project.title,
       location: project.category,
       caption: project.summary || (id ? "Karya Ruang Arsitek" : "Ruang Arsitek project"),
-      alt: project.images[0]?.altText || (id ? `Visual desain ${project.title}` : `Design visualization for ${project.title}`),
-      image: project.images[1]?.url ?? project.images[0]?.url ?? "/images/portfolio-tropical-renovation-concept.png",
+      ...(() => {
+        const image = project.images[1] ?? project.images[0];
+        return {
+          alt: image?.altText || (id ? `Visual desain ${project.title}` : `Design visualization for ${project.title}`),
+          image: image?.url ?? siteImages.homeProjects[0],
+        };
+      })(),
     }))
-    : projects.map((project, index) => ({
-      title: copy(`portfolio.sample.${index + 1}.title`, project.title[locale]),
-      location: copy(`portfolio.sample.${index + 1}.location`, project.location[locale]),
-      caption: copy(`portfolio.sample.${index + 1}.caption`, id ? "Ruang yang dirancang untuk keseharian." : "Spaces shaped for everyday living."),
-      alt: copy(`portfolio.sample.${index + 1}.alt`, id ? `Visual desain ${project.title[locale]}` : `Design visualization for ${project.title[locale]}`),
-      image: project.image,
+    : portfolioReferences[locale].map((project, index) => ({
+      title: copy(`portfolio.sample.${index + 1}.title`, project.title),
+      location: copy(`portfolio.sample.${index + 1}.location`, project.label),
+      caption: copy(`portfolio.sample.${index + 1}.caption`, project.summary),
+      alt: copy(`portfolio.sample.${index + 1}.alt`, project.imageAlt[0]),
+      image: siteImages.portfolio[project.slug].primary,
     }));
-  const featuredAdvantage = renovationAdvantages[0];
 
   return <>
     <PublicSiteHeader locale={locale}/>
     <main id="main-content" className="renovation-home" tabIndex={-1}>
       <section className="renovation-hero renovation-hero--immersive">
-        <Image className="renovation-hero-background" src="/images/ruang-arsitek-hero.webp" alt="" fill priority sizes="100vw" />
-        <div className="renovation-hero-copy">
+        <Image className="renovation-hero-background" src={siteImages.hero} alt="" fill priority sizes="100vw" />
+        <div className="renovation-hero-copy renovation-hero-copy--left">
           <p>{copy("hero.kicker", id ? "ARSITEKTUR · INTERIOR · RENOVASI" : "ARCHITECTURE · INTERIORS · RENOVATION")}</p>
-          <h1>{copy("hero.title", id ? "Rumah impian Anda, dimulai dari ruang yang terasa tepat." : "Your dream home starts with a space that feels right.")}</h1>
+          <h1>{copy("hero.title", "RUANG ARSITEK")}</h1>
           <div className="renovation-hero-actions">
-            <Link href={`/${locale}/contact`}>{copy("hero.cta", id ? "Konsultasi" : "Get in touch")}<ArrowUpRight size={17}/></Link>
+            <a href={getWhatsAppContactHref(locale)} target="_blank" rel="noopener noreferrer">{copy("hero.cta", id ? "Konsultasi" : "Get in touch")}<ArrowUpRight size={17}/></a>
           </div>
         </div>
         <span className="renovation-hero-index">{copy("hero.index", id ? "RUANG ARSITEK / RUANG UNTUK HIDUP" : "RUANG ARSITEK / ROOM TO LIVE")}</span>
@@ -166,10 +167,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <div><p className="renovation-kicker">{copy("portfolio.kicker", id ? "GAGASAN UNTUK RUANG ANDA" : "IDEAS FOR YOUR HOME")}</p><h2 id="renovation-project-title">{copy("portfolio.title", id ? "Lihat kemungkinan sebelum renovasi dimulai." : "See what your home could become.")}</h2></div>
           <p>{copy("portfolio.intro", id ? "Setiap perubahan dimulai dari memahami kondisi, kebutuhan, dan karakter rumah." : "Every transformation begins by understanding the home, its needs, and its character.")}</p>
         </div>
-        <p className="renovation-image-note">{copy("portfolio.note", publishedProjects.length ? (id ? "Karya yang telah diterbitkan oleh Ruang Arsitek." : "Projects published by Ruang Arsitek.") : (id ? "Contoh gambar merupakan referensi editorial, bukan dokumentasi proyek Ruang Arsitek." : "Images are editorial references, not documentation of Ruang Arsitek projects."))}</p>
+        <p className="renovation-image-note">{copy("portfolio.note", publishedProjects.length ? (id ? "Karya yang telah diterbitkan oleh Ruang Arsitek." : "Projects published by Ruang Arsitek.") : (id ? "Gambar pilihan dari arsip desain Ruang Arsitek." : "Selected images from the Ruang Arsitek design archive."))}</p>
         <div className="renovation-project-grid">
-          {featuredProjects.map((project, i) => <ScrollReveal className="renovation-project-reveal" delay={i * 90} key={`${project.title}-${i}`}><article className="renovation-project-card">
-            <div className="renovation-project-image"><Image src={project.image} alt={project.alt} fill sizes="(max-width: 700px) 100vw, 54vw" unoptimized={publishedProjects.length > 0}/><span>{project.location || (id ? "Desain renovasi" : "Renovation design")}</span></div>
+          {featuredProjects.map((project, i) => <ScrollReveal className="renovation-project-reveal" delay={i * 70} key={`${project.title}-${i}`}><article className="renovation-project-card">
+            <div className="renovation-project-image"><Image src={project.image} alt={project.alt} fill sizes="(max-width: 700px) 100vw, 54vw" unoptimized={publishedProjects.length > 0}/><span>{id ? "Gambar Desain" : "Design Image"}</span></div>
             <div className="renovation-project-caption"><div><h3>{project.title}</h3><p>{project.caption}</p></div><span aria-hidden="true"><ArrowUpRight size={17}/></span></div>
           </article></ScrollReveal>)}
         </div>
@@ -194,19 +195,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <div className="renovation-advantages-inner">
           <h2 id="renovation-advantages-title">{copy("benefits.title", id ? "Rencana renovasi yang berangkat dari kebutuhan Anda." : "A renovation plan shaped around what matters to you.")}</h2>
           <p className="renovation-advantages-intro">{copy("benefits.intro", id ? "Temukan cara yang lebih jelas untuk memperbarui rumah—dari ide pertama hingga rencana desain siap dibahas." : "Find a clearer way to renew your home, from the first idea to a design plan ready to discuss.")}</p>
-          <div className="renovation-advantages-feature">
-            <div className="renovation-advantages-photo"><Image src={`/images/home-benefit-${featuredAdvantage.image}.webp`} alt={copy(`benefits.${featuredAdvantage.image}.alt`, featuredAdvantage.alt[locale])} fill sizes="(max-width: 760px) 100vw, 46vw" /></div>
-            <article>
-              <p className="renovation-kicker">{copy("benefits.feature.kicker", id ? "ARAH DESAIN" : "DESIGN APPROACH")}</p>
-              <h3>{copy(`benefits.${featuredAdvantage.image}.title`, featuredAdvantage.title[locale])}</h3>
-              {featuredAdvantage.paragraphs.map((paragraph, paragraphIndex) => <p key={paragraph.id}>{copy(`benefits.${featuredAdvantage.image}.paragraph.${paragraphIndex + 1}`, paragraph[locale])}</p>)}
-            </article>
-          </div>
           <div className="renovation-advantage-list" aria-label={id ? "Keunggulan layanan Ruang Arsitek" : "Ruang Arsitek service benefits"}>
-            {renovationAdvantages.slice(1).map((advantage, index) => <details className="renovation-advantage-item" key={advantage.image}>
-              <summary><span>{String(index + 1).padStart(2, "0")}</span><strong>{copy(`benefits.${advantage.image}.title`, advantage.title[locale])}</strong><i aria-hidden="true"/></summary>
-              <div>{advantage.paragraphs.map((paragraph, paragraphIndex) => <p key={paragraph.id}>{copy(`benefits.${advantage.image}.paragraph.${paragraphIndex + 1}`, paragraph[locale])}</p>)}</div>
-            </details>)}
+            {renovationAdvantages.map((advantage, index) => <ScrollReveal key={advantage.image} delay={index * 55}><details className="renovation-advantage-item" open>
+              <summary><span className="renovation-advantage-number">{String(index + 1).padStart(2, "0")}</span><div className="renovation-advantage-photo"><Image src={siteImages.benefits[(advantage.image === "3d" ? "threeD" : advantage.image) as keyof typeof siteImages.benefits]} alt={copy(`benefits.${advantage.image}.alt`, advantage.alt[locale])} fill sizes="(max-width: 760px) 100vw, 42vw" /></div><div className="renovation-advantage-heading"><p className="renovation-kicker">{copy("benefits.feature.kicker", id ? "KEUNGGULAN RUANG ARSITEK" : "THE RUANG ARSITEK APPROACH")}</p><strong>{copy(`benefits.${advantage.image}.title`, advantage.title[locale])}</strong><i aria-hidden="true"/></div></summary>
+              <div className="renovation-advantage-copy">{advantage.paragraphs.map((paragraph, paragraphIndex) => <p key={paragraph.id}>{copy(`benefits.${advantage.image}.paragraph.${paragraphIndex + 1}`, paragraph[locale])}</p>)}</div>
+            </details></ScrollReveal>)}
           </div>
           <p className="renovation-advantages-more">{copy("benefits.more", id ? "Ruang lingkup desain dapat mencakup hal-hal berikut, sesuai kesepakatan proyek:" : "Depending on the agreed project scope, design services may include:")}</p>
           <div className="renovation-advantages-highlights">
@@ -233,6 +226,20 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             ]).map((benefit, index) => <p key={benefit}><Check size={17} strokeWidth={2.4} aria-hidden="true"/><span>{copy(`benefits.highlight.${index + 1}`, benefit)}</span></p>)}
           </div>
         </div>
+      </section>
+
+      <section className="renovation-process-section" aria-labelledby="renovation-process-title">
+        <div className="renovation-process-inner">
+          <div className="renovation-process-heading"><p className="renovation-kicker">{copy("process.kicker", id ? "LANGKAH BERSAMA" : "A SHARED ROADMAP")}</p><h2 id="renovation-process-title">{copy("process.title", id ? "Proses desain yang jelas, dari awal hingga serah terima." : "A clear design process, from first conversation to handover.")}</h2><p>{copy("process.intro", id ? "Setiap tahap dibicarakan bersama agar kebutuhan, ruang lingkup, dan hasilnya dipahami sejak awal." : "We discuss each step together so the needs, scope, and deliverables are clear from the start.")}</p></div>
+          <ScrollReveal className="renovation-process-reveal"><ol className="renovation-process-steps">
+            {(id ? ["Konsultasi awal", "Survei dan pengukuran", "Proposal lingkup dan biaya", "Persetujuan dan pembayaran", "Pengembangan desain", "Serah terima dokumen"] : ["Initial consultation", "Site survey and measurements", "Scope and fee proposal", "Agreement and payment", "Design development", "Document handover"]).map((step, index) => <li key={step}><span>{String(index + 1).padStart(2, "0")}</span><strong>{copy(`process.steps.${index + 1}`, step)}</strong></li>)}
+          </ol></ScrollReveal>
+        </div>
+      </section>
+
+      <section className="renovation-home-cta">
+        <div><p className="renovation-kicker">{copy("closing.kicker", id ? "RUANG ARSITEK · PADANG" : "RUANG ARSITEK · PADANG")}</p><h2>{copy("closing.title", id ? "Mari mulai dari ruang yang ingin Anda wujudkan." : "Let’s start with the space you want to bring to life.")}</h2><p>{copy("closing.intro", id ? "Ceritakan kebutuhan awal Anda. Kami bantu menentukan langkah yang paling sesuai." : "Tell us what you have in mind. We’ll help you find a clear next step.")}</p></div>
+        <a href={getWhatsAppContactHref(locale)} target="_blank" rel="noopener noreferrer">{copy("closing.cta", id ? "Konsultasi via WhatsApp" : "Talk to us on WhatsApp")}<ArrowUpRight size={18}/></a>
       </section>
 
     </main>

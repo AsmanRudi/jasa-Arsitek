@@ -118,6 +118,10 @@
 .admin-login-story>p:not(.admin-kicker){color:#d3ddd5;font-size:16px;max-width:440px;margin:18px 0 0}
 .admin-login-art{height:clamp(190px,23vw,300px);margin-top:30px;background:#34483b}
 .admin-login-art img{object-fit:cover;object-position:center 53%;filter:saturate(.82)}
+.admin-cms-image-preview-item{height:auto;aspect-ratio:4/3}
+.admin-cms-image-preview-item>img{object-fit:contain}
+.admin-cms-thumb{background-size:contain;background-repeat:no-repeat}
+.admin-project-thumb{background-size:contain;background-repeat:no-repeat}
 .admin-login-footnote{color:#b9c7bc;font-size:11px}
 .admin-login-card{border:0;box-shadow:none;padding:clamp(32px,4.5vw,62px)}
 .admin-login-card h2{font-family:var(--sans);font-weight:600;letter-spacing:-.035em;font-size:32px}

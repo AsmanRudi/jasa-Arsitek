@@ -4,6 +4,7 @@ import { ArrowUpRight, Check } from "lucide-react";
 import { PublicPageFrame } from "@/components/public-page-frame";
 import { PbgSlfInquiryForm } from "@/components/pbg-slf-inquiry-form";
 import { getPublicPageCopy } from "@/lib/public-content";
+import { siteImages } from "@/features/public/site-images";
 
 type PbgSlfPageProps = { params: Promise<{ locale: string }> };
 
@@ -31,7 +32,7 @@ export default async function PbgSlfPage({ params }: PbgSlfPageProps) {
     <main className="public-page pbg-slf-page">
       <section className="pbg-slf-hero">
         <div className="pbg-slf-hero-background" aria-hidden="true">
-          <Image className="pbg-slf-hero-image" src="/images/home-benefit-3d.webp" alt="" fill priority sizes="100vw" />
+          <Image className="pbg-slf-hero-image" src={siteImages.pbg} alt="" fill priority sizes="100vw" />
         </div>
         <p className="eyebrow">RUANG ARSITEK / {text("hero.kicker", id ? "PERSIAPAN PERIZINAN" : "BUILDING APPROVAL GUIDANCE")}</p>
         <h1>{text("hero.title", id ? "Persiapan PBG dan SLF, dimulai dengan memahami kondisi bangunan." : "PBG and SLF preparation starts with understanding your building.")}</h1>

@@ -1,25 +1,25 @@
-import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { PublicPageFrame } from "@/components/public-page-frame";
 import { getPublicPageCopy, getPublishedContent } from "@/lib/public-content";
+import { siteImages } from "@/features/public/site-images";
 
 export const dynamic = "force-dynamic";
 
 type PageProps = { params: Promise<{ locale: string }>; searchParams: Promise<{ page?: string }> };
-const pageSize = 9;
+const pageSize = 6;
 const gallery = [
-  { tile: 0, id: "Awal dari rumah yang ada", en: "A thoughtful start with the home you have" },
-  { tile: 1, id: "Fasad tropis yang menyambut", en: "A welcoming tropical facade" },
-  { tile: 2, id: "Ruang keluarga yang lebih lapang", en: "A brighter, more open living space" },
-  { tile: 3, id: "Dapur hangat untuk berkumpul", en: "A warm kitchen made for gathering" },
-  { tile: 4, id: "Keanggunan klasik yang terasa nyaman", en: "Classic character with an inviting feel" },
-  { tile: 5, id: "Denah yang mengikuti keseharian", en: "A floor plan shaped around daily life" },
-  { tile: 6, id: "Model 3D untuk melihat bentuk ruang", en: "A 3D model to explore the design" },
-  { tile: 7, id: "Eksterior modern berbalut taman", en: "Modern architecture framed by greenery" },
-  { tile: 8, id: "Visual akhir dengan suasana senja", en: "A finished vision in the evening light" },
+  { tile: 0, id: "Interior Taman Indoor dengan panel geometris", en: "Taman Indoor with geometric interior details" },
+  { tile: 1, id: "Gerbang 7A Residence dengan lanskap tropis", en: "The 7A Residence entrance in a tropical setting" },
+  { tile: 2, id: "Ruang keluarga dengan tata duduk formal", en: "A formal living room arrangement" },
+  { tile: 3, id: "Interior Uncu Caffe dengan dinding grafis", en: "Uncu Caffe interior with a graphic feature wall" },
+  { tile: 4, id: "Townhouse modern dengan panel geometris", en: "Modern townhouses with geometric screens" },
+  { tile: 5, id: "Denah ruang rapat, ruang duduk, dan musala", en: "Floor plan for a meeting room, sitting area, and prayer room" },
+  { tile: 6, id: "Model 3D rumah, kolam, dan halaman", en: "3D model of a home, pool, and garden" },
+  { tile: 7, id: "Fasad Genery Residence tipe 50", en: "Genery Residence type 50 facade" },
+  { tile: 8, id: "Kafe kontainer dengan area duduk terbuka", en: "Container café with open-air seating" },
 ];
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -59,15 +59,13 @@ export default async function GalleryPage({ params, searchParams }: PageProps) {
         <h1>{copy["hero.title"] || (id ? "Rumah yang lebih pas dimulai dari sebuah gagasan." : "A home that fits you starts with an idea.")}</h1>
         <p>{copy["hero.description"] || (id ? "Jelajahi sembilan arah visual untuk membayangkan suasana, ruang, dan karakter rumah yang ingin Anda wujudkan." : "Explore nine visual directions to imagine the mood, spaces, and character of the home you want to create.")}</p>
       </section>
-      <p className="renovation-list-note">{copy["gallery.note"] || (publishedItems.length ? (id ? "Gambar galeri pilihan dari Ruang Arsitek." : "Selected gallery images from Ruang Arsitek.") : (id ? "Visual konsep orisinal untuk inspirasi. Gambar ini bukan dokumentasi proyek Ruang Arsitek." : "Original concept visuals for inspiration. These images are not documentation of Ruang Arsitek projects."))}</p>
+      <p className="renovation-list-note">{copy["gallery.note"] || (id ? "Pilihan gambar dari arsip desain Ruang Arsitek." : "Selected images from the Ruang Arsitek design archive.")}</p>
       <p className="reference-gallery-count" aria-live="polite">{galleryLabels.showing} {total ? pageStart + 1 : 0}–{Math.min(pageStart + pageSize, total)} {galleryLabels.of} {total} {id ? "visual" : "visuals"}</p>
       <div className="reference-gallery-grid">
         {visibleItems.map((entry) => entry.type === "concept" ? (() => {
           const { item, index } = entry;
-          const position = `${(item.tile % 3) * 50}% ${Math.floor(item.tile / 3) * 50}%`;
-          const style = { backgroundImage: "url('/images/renovation-gallery-contact-sheet.png')", backgroundPosition: position } as CSSProperties;
           return <figure className="reference-gallery-card" key={`concept-${item.tile}`}>
-            <div className="reference-gallery-image" role="img" aria-label={item[lang]} style={style} />
+            <div className="reference-gallery-image"><Image src={siteImages.gallery[item.tile]!} alt={item[lang]} fill sizes="(max-width: 760px) 100vw, 33vw" /></div>
             <figcaption><span>{String(index + 1).padStart(2, "0")}</span><strong>{copy[`gallery.${item.tile}.title`] || item[lang]}</strong><ArrowUpRight size={17} aria-hidden="true"/></figcaption>
           </figure>;
         })() : <figure className="reference-gallery-card" key={`${entry.item.id}-${entry.index}`}>
@@ -77,13 +75,12 @@ export default async function GalleryPage({ params, searchParams }: PageProps) {
           <figcaption><span>{String(entry.index + 1).padStart(2, "0")}</span><strong>{entry.item.title}</strong><ArrowUpRight size={17} aria-hidden="true"/></figcaption>
         </figure>)}
       </div>
-      {pageCount > 1 && <nav className="gallery-pagination" aria-label={galleryLabels.pages}>
-        <Link className={`gallery-pagination-arrow${currentPage === 1 ? " is-disabled" : ""}`} href={`/${lang}/gallery?page=${Math.max(1, currentPage - 1)}`} aria-label={galleryLabels.previous} aria-disabled={currentPage === 1}><ChevronLeft size={18}/></Link>
+      {pageCount > 1 && <nav className="renovation-pagination" aria-label={galleryLabels.pages}>
+        <Link className={currentPage === 1 ? "is-disabled" : ""} href={`/${lang}/gallery?page=${Math.max(1, currentPage - 1)}`} aria-label={galleryLabels.previous} aria-disabled={currentPage === 1}><ChevronLeft size={18}/></Link>
         {pageNumbers.map((pageNumber, index) => pageNumber === "ellipsis"
           ? <span className="gallery-pagination-ellipsis" key={`ellipsis-${index}`} aria-hidden="true">…</span>
-          : <Link key={pageNumber} className={`gallery-pagination-number${pageNumber === currentPage ? " is-current" : ""}`} href={`/${lang}/gallery?page=${pageNumber}`} aria-current={pageNumber === currentPage ? "page" : undefined} aria-label={`${id ? "Halaman" : "Page"} ${pageNumber}`}>{pageNumber}</Link>)}
-        <Link className={`gallery-pagination-arrow${currentPage === pageCount ? " is-disabled" : ""}`} href={`/${lang}/gallery?page=${Math.min(pageCount, currentPage + 1)}`} aria-label={galleryLabels.next} aria-disabled={currentPage === pageCount}><ChevronRight size={18}/></Link>
-        <span className="gallery-pagination-summary">{currentPage} / {pageCount}</span>
+          : <Link key={pageNumber} className={pageNumber === currentPage ? "is-current" : ""} href={`/${lang}/gallery?page=${pageNumber}`} aria-current={pageNumber === currentPage ? "page" : undefined} aria-label={`${id ? "Halaman" : "Page"} ${pageNumber}`}>{pageNumber}</Link>)}
+        <Link className={currentPage === pageCount ? "is-disabled" : ""} href={`/${lang}/gallery?page=${Math.min(pageCount, currentPage + 1)}`} aria-label={galleryLabels.next} aria-disabled={currentPage === pageCount}><ChevronRight size={18}/></Link>
       </nav>}
       <section className="reference-gallery-cta">
         <p className="renovation-kicker">{copy["cta.kicker"] || (id ? "PUNYA RENCANA RENOVASI?" : "PLANNING A RENOVATION?")}</p>
