@@ -38,12 +38,12 @@ export const portfolioReferences = {
     },
     {
       slug: "classic-tropical-villa",
-      title: "Fasad klasik dengan taman tropis",
+      title: "Hunian modern dengan kanopi lebar",
       category: "rumah",
       label: "Hunian · Referensi visual",
-      summary: "Visual rumah bertingkat dengan komposisi simetris, pilar klasik, balkon, dan pepohonan tropis.",
-      imageAlt: ["Fasad rumah bertingkat klasik dengan pilar putih, balkon, dan taman tropis"],
-      notes: ["Proporsi fasad dan bukaan perlu disesuaikan dengan ukuran lahan serta kebutuhan ruang.", "Tanaman dan material luar ruang sebaiknya mempertimbangkan iklim serta perawatan."],
+      summary: "Visual hunian Wahana Maisa memperlihatkan komposisi bertingkat, kanopi lebar, balkon, dan lanskap tropis.",
+      imageAlt: ["Visual fasad hunian Wahana Maisa dengan balkon, kanopi carport, dan pepohonan tropis"],
+      notes: ["Proporsi fasad, balkon, dan bukaan perlu disesuaikan dengan kebutuhan penghuni serta kondisi lahan.", "Kanopi dan jalur masuk perlu mendukung pergerakan kendaraan dan kenyamanan area depan."],
     },
     {
       slug: "family-floor-plan",
@@ -121,12 +121,12 @@ export const portfolioReferences = {
     },
     {
       slug: "classic-tropical-villa",
-      title: "A classical facade among tropical planting",
+      title: "A modern home with broad canopies",
       category: "rumah",
       label: "Residential · Visual reference",
-      summary: "A multi-storey home with a symmetrical composition, classical columns, balconies, and tropical trees.",
-      imageAlt: ["Classical multi-storey home facade with white columns, balconies, and tropical landscaping"],
-      notes: ["Facade proportions and openings need to suit the plot and room requirements.", "Outdoor materials and planting should account for climate and maintenance."],
+      summary: "The Wahana Maisa home visualization shows a multi-storey composition, broad canopies, balconies, and tropical planting.",
+      imageAlt: ["Wahana Maisa home facade visualization with balconies, a carport canopy, and tropical trees"],
+      notes: ["Facade proportions, balconies, and openings should suit residents’ needs and the site.", "Canopies and entrances should support vehicle movement and a comfortable front approach."],
     },
     {
       slug: "family-floor-plan",

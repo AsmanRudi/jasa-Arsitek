@@ -5,6 +5,7 @@ import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { PublicPageFrame } from "@/components/public-page-frame";
 import { getPublicPageCopy, getPublishedContent } from "@/lib/public-content";
 import { siteImages } from "@/features/public/site-images";
+import { curatedGallery } from "@/features/public/curated-gallery";
 
 export const dynamic = "force-dynamic";
 
@@ -20,13 +21,17 @@ const gallery = [
   { tile: 6, id: "Model 3D rumah, kolam, dan halaman", en: "3D model of a home, pool, and garden" },
   { tile: 7, id: "Fasad Genery Residence tipe 50", en: "Genery Residence type 50 facade" },
   { tile: 8, id: "Kafe kontainer dengan area duduk terbuka", en: "Container café with open-air seating" },
+].map((item) => ({ ...item, image: siteImages.gallery[item.tile]! }));
+const allGalleryImages = [
+  ...gallery,
+  ...curatedGallery.map((item, index) => ({ ...item, tile: gallery.length + index })),
 ];
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale } = await params;
   return locale === "en"
-    ? { title: "Renovation Inspiration", description: "Explore nine original visual concepts for a more thoughtful home renovation." }
-    : { title: "Inspirasi Renovasi", description: "Jelajahi sembilan visual konsep untuk memulai rencana renovasi rumah." };
+    ? { title: "Renovation Inspiration", description: "Explore architectural, interior, and landscape design visuals from the Ruang Arsitek archive." }
+    : { title: "Inspirasi Renovasi", description: "Jelajahi visual desain arsitektur, interior, dan lanskap dari arsip Ruang Arsitek." };
 }
 
 export default async function GalleryPage({ params, searchParams }: PageProps) {
@@ -35,13 +40,13 @@ export default async function GalleryPage({ params, searchParams }: PageProps) {
   const id = lang === "id";
   const [publishedItems, copy] = await Promise.all([getPublishedContent("GALLERY", lang), getPublicPageCopy("gallery", lang)]);
   const uploadedImages = publishedItems.flatMap((item) => item.images.map((image) => ({ item, image })));
-  const total = gallery.length + uploadedImages.length;
+  const total = allGalleryImages.length + uploadedImages.length;
   const pageCount = Math.max(1, Math.ceil(total / pageSize));
   const parsedPage = Number.parseInt(query.page ?? "1", 10);
   const currentPage = Number.isFinite(parsedPage) ? Math.min(Math.max(parsedPage, 1), pageCount) : 1;
   const pageStart = (currentPage - 1) * pageSize;
   const visibleUploads = uploadedImages.map((entry, index) => ({ type: "upload" as const, ...entry, index }));
-  const visibleConcepts = gallery.map((item, index) => ({ type: "concept" as const, item, index: uploadedImages.length + index }));
+  const visibleConcepts = allGalleryImages.map((item, index) => ({ type: "concept" as const, item, index: uploadedImages.length + index }));
   const visibleItems = [...visibleUploads, ...visibleConcepts].slice(pageStart, pageStart + pageSize);
   const pageNumbers: (number | "ellipsis")[] = pageCount <= 5
     ? Array.from({ length: pageCount }, (_, index) => index + 1)
@@ -57,7 +62,6 @@ export default async function GalleryPage({ params, searchParams }: PageProps) {
       <section className="renovation-list-heading reference-gallery-heading">
         <p className="renovation-kicker">{copy["hero.kicker"] || (id ? "RUANG ARSITEK / INSPIRASI RENOVASI" : "RUANG ARSITEK / RENOVATION INSPIRATION")}</p>
         <h1>{copy["hero.title"] || (id ? "Rumah yang lebih pas dimulai dari sebuah gagasan." : "A home that fits you starts with an idea.")}</h1>
-        <p>{copy["hero.description"] || (id ? "Jelajahi sembilan arah visual untuk membayangkan suasana, ruang, dan karakter rumah yang ingin Anda wujudkan." : "Explore nine visual directions to imagine the mood, spaces, and character of the home you want to create.")}</p>
       </section>
       <p className="renovation-list-note">{copy["gallery.note"] || (id ? "Pilihan gambar dari arsip desain Ruang Arsitek." : "Selected images from the Ruang Arsitek design archive.")}</p>
       <p className="reference-gallery-count" aria-live="polite">{galleryLabels.showing} {total ? pageStart + 1 : 0}–{Math.min(pageStart + pageSize, total)} {galleryLabels.of} {total} {id ? "visual" : "visuals"}</p>
@@ -65,7 +69,7 @@ export default async function GalleryPage({ params, searchParams }: PageProps) {
         {visibleItems.map((entry) => entry.type === "concept" ? (() => {
           const { item, index } = entry;
           return <figure className="reference-gallery-card" key={`concept-${item.tile}`}>
-            <div className="reference-gallery-image"><Image src={siteImages.gallery[item.tile]!} alt={item[lang]} fill sizes="(max-width: 760px) 100vw, 33vw" /></div>
+            <div className="reference-gallery-image"><Image src={item.image} alt={item[lang]} fill sizes="(max-width: 760px) 100vw, 33vw" /></div>
             <figcaption><span>{String(index + 1).padStart(2, "0")}</span><strong>{copy[`gallery.${item.tile}.title`] || item[lang]}</strong><ArrowUpRight size={17} aria-hidden="true"/></figcaption>
           </figure>;
         })() : <figure className="reference-gallery-card" key={`${entry.item.id}-${entry.index}`}>

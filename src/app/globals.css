@@ -753,21 +753,21 @@ body .admin-login-shell .admin-brand-name small,body .admin-login-shell .admin-p
 .renovation-home .renovation-service-options article>span{width:42px;height:42px;border:1px solid rgba(32,51,44,.18);border-radius:50%;background:#f7f5ef;color:#be531c;font-size:16px}
 .renovation-home .renovation-service-options h3{margin:1px 0 9px;color:#20332c;font-size:clamp(19px,2vw,25px);line-height:1.3}
 .renovation-home .renovation-service-options p{max-width:490px;color:#687269;font-size:15px;line-height:1.65}
-.renovation-home .renovation-advantages-section{padding:clamp(64px,8vw,108px) 5.5vw;background:#efeae0}
+.renovation-home .renovation-advantages-section{padding:clamp(64px,8vw,108px) 5.5vw;background:linear-gradient(145deg,#f5f0e4 0%,#eee7d7 100%)}
 .renovation-home .renovation-advantages-inner{max-width:1480px;margin:0 auto}
 .renovation-home .renovation-advantages-inner>h2{max-width:850px;color:#20332c;font-size:clamp(36px,4.4vw,58px)}
 .renovation-home .renovation-advantages-intro{max-width:690px;margin:17px 0 40px;color:#687269;font-size:16px;line-height:1.7}
 .renovation-home .renovation-advantage-list{display:grid;grid-template-columns:1fr;gap:22px;margin-top:0}
 .renovation-home .renovation-advantage-list>.scroll-reveal{min-width:0}
-.renovation-home .renovation-advantage-item{display:grid;grid-template-columns:minmax(260px,.9fr) minmax(0,1.1fr);align-items:stretch;overflow:hidden;border:1px solid rgba(32,51,44,.13);border-radius:16px;background:#fff;box-shadow:0 8px 24px rgba(32,51,44,.12)}
-.renovation-home .renovation-advantage-item:nth-child(even){grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr)}
-.renovation-home .renovation-advantage-item:nth-child(even)>summary{grid-column:2;grid-row:1}
-.renovation-home .renovation-advantage-item:nth-child(even)>.renovation-advantage-copy{grid-column:1;grid-row:1}
-.renovation-home .renovation-advantage-item summary{position:relative;display:grid;grid-template-columns:1fr;grid-template-rows:minmax(230px,1fr) auto;gap:0;min-height:0;padding:0;cursor:pointer}
-.renovation-home .renovation-advantage-number{position:absolute;z-index:1;left:16px;top:16px;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:#20332c;color:#f1bd91;font-size:12px}
-.renovation-home .renovation-advantage-photo{position:relative;min-height:0;aspect-ratio:1.55;overflow:hidden;background:#e6e3d9}
-.renovation-home .renovation-advantage-photo img{object-fit:cover;transition:transform .6s ease}
-.renovation-home .renovation-advantage-heading{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 12px;padding:20px 22px 22px}
+.renovation-home .renovation-advantage-item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;align-items:stretch;gap:0;overflow:hidden;border:1px solid rgba(173,143,88,.24);border-radius:18px;background:#fcfaf5;box-shadow:0 10px 28px rgba(32,51,44,.1);transition:transform .3s ease,box-shadow .3s ease}
+.renovation-home .renovation-advantage-item>summary{grid-column:1;grid-row:1;position:relative;display:grid;grid-template-columns:40px 1fr;align-items:start;gap:14px;min-height:0;padding:clamp(28px,4vw,54px) clamp(22px,3.4vw,44px) 12px;cursor:pointer}
+.renovation-home .renovation-advantage-item:nth-child(even)>summary{grid-column:2}
+.renovation-home .renovation-advantage-item:nth-child(even)>.renovation-advantage-copy{grid-column:2}
+.renovation-home .renovation-advantage-number{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:#20332c;color:#f1bd91;font-size:12px}
+.renovation-home .renovation-advantage-photo{position:relative;grid-column:2;grid-row:1 / span 2;min-height:340px;overflow:hidden;background:#eee7d7}
+.renovation-home .renovation-advantage-item:nth-child(even)>.renovation-advantage-photo{grid-column:1}
+.renovation-home .renovation-advantage-photo img{object-fit:contain;transition:transform .6s ease}
+.renovation-home .renovation-advantage-heading{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 12px;padding:0}
 .renovation-home .renovation-advantage-heading .renovation-kicker{grid-column:1/-1;margin:0;color:#a64a1b;font-size:10px}
 .renovation-home .renovation-advantage-heading strong{color:#20332c;font-size:clamp(19px,2vw,25px);line-height:1.25;font-weight:600}
 .renovation-home .renovation-advantage-heading i{width:22px;height:22px;position:relative}
@@ -775,9 +775,13 @@ body .admin-login-shell .admin-brand-name small,body .admin-login-shell .admin-p
 .renovation-home .renovation-advantage-heading i:after{transform:rotate(90deg)}
 .renovation-home .renovation-advantage-item[open] .renovation-advantage-heading i:after{transform:rotate(0)}
 .renovation-home .renovation-advantage-item summary:focus-visible{outline:3px solid #be531c;outline-offset:-3px}
-.renovation-home .renovation-advantage-copy{align-self:center;padding:clamp(24px,4vw,58px)}
+.renovation-home .renovation-advantage-copy{grid-column:1;grid-row:2;align-self:start;padding:0 clamp(22px,3.4vw,44px) clamp(28px,4vw,54px) 78px}
+.renovation-home .renovation-advantage-item:nth-child(even)>.renovation-advantage-copy{padding-right:clamp(22px,3.4vw,44px);padding-left:78px}
 .renovation-home .renovation-advantage-copy p{color:#56645b;font-size:16px;line-height:1.7}
 .renovation-home .renovation-advantage-item:not([open])>.renovation-advantage-copy{display:none}
+.renovation-home .renovation-advantage-item:not([open])>.renovation-advantage-photo{display:none}
+.renovation-home .renovation-advantage-item>summary:focus-visible{outline:3px solid #b98d4b;outline-offset:-4px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.renovation-home .renovation-advantage-item:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(32,51,44,.15)}.renovation-home .renovation-advantage-item:hover .renovation-advantage-photo img{transform:scale(1.025)}}
 .renovation-home .renovation-advantages-more{margin:40px 0 14px;color:#20332c;font-size:16px}
 .renovation-home .renovation-advantages-highlights{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px}
 .renovation-home .renovation-advantages-highlights>p{padding:15px 0;border-color:rgba(32,51,44,.2);color:#20332c;font-size:14px;line-height:1.55}
@@ -825,18 +829,47 @@ body .admin-login-shell .admin-brand-name small,body .admin-login-shell .admin-p
 .testimonial-card{aspect-ratio:4/3;background-color:#e8ece6}
 .testimonial-card-photo,.testimonial-published-photo{object-fit:contain}
 
-/* Show the homepage project archive with the same spacious three-column rhythm as Gallery. */
-.renovation-home .renovation-project-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 20px;align-items:stretch}
+/* Show four homepage projects in two spacious columns while keeping the full archive in Gallery. */
+.renovation-home .renovation-project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 24px;align-items:stretch}
 .renovation-home .renovation-project-grid .renovation-project-reveal:first-child{grid-column:auto}
 .renovation-home .renovation-project-card,.renovation-home .renovation-project-card:first-child{display:block;grid-template-columns:none;gap:0;padding:0 0 15px;border-radius:16px}
 .renovation-home .renovation-project-image,.renovation-home .renovation-project-card:first-child .renovation-project-image,.renovation-home .renovation-project-card:not(:first-child) .renovation-project-image{height:auto;min-height:0;aspect-ratio:4/3;border-radius:16px 16px 0 0}
 .renovation-home .renovation-project-caption,.renovation-home .renovation-project-card:first-child .renovation-project-caption{display:grid;grid-template-columns:minmax(0,1fr) 18px;gap:12px;align-items:center;padding:14px 16px 2px}
 .renovation-home .renovation-project-card:first-child .renovation-project-caption h3{font-size:clamp(17px,1.5vw,21px);line-height:1.4}
 .renovation-home .renovation-project-card:first-child .renovation-project-caption p{font-size:13px}
+.renovation-home .renovation-project-image::after{position:absolute;z-index:1;inset:auto 0 0;height:30%;content:"";pointer-events:none;background:linear-gradient(0deg,rgba(32,51,44,.2),transparent)}
+.renovation-home .renovation-project-image>span{z-index:2}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.renovation-home .renovation-project-card:hover{transform:translateY(-7px);box-shadow:0 20px 40px rgba(32,51,44,.24)}.renovation-home .renovation-project-card:hover .renovation-project-image img{transform:scale(1.04)}}
 @media(max-width:1020px){.renovation-home .renovation-project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.renovation-home .renovation-project-grid .renovation-project-reveal:first-child{grid-column:auto}.renovation-home .renovation-project-card:first-child,.renovation-home .renovation-project-card:nth-child(2),.renovation-home .renovation-project-card:nth-child(3){grid-column:auto}}
 @media(max-width:760px){.renovation-home .renovation-project-grid{grid-template-columns:1fr;gap:20px}.renovation-home .renovation-project-grid .renovation-project-reveal:first-child{grid-column:auto}.renovation-home .renovation-project-image,.renovation-home .renovation-project-card:first-child .renovation-project-image,.renovation-home .renovation-project-card:not(:first-child) .renovation-project-image{aspect-ratio:4/3}.renovation-home .renovation-project-caption,.renovation-home .renovation-project-card:first-child .renovation-project-caption{padding:14px 16px 2px}}
 
-/* Let a final before/after project use the whole row instead of leaving an empty slot. */
+/* Expand the trailing card when the featured layout would leave a partial row. */
 .renovation-list-page .renovation-list-grid>.renovation-list-card:last-child:nth-child(odd){grid-column:1/-1}
 .renovation-list-page .renovation-list-grid>.renovation-list-card:last-child:nth-child(odd) .renovation-list-pair figure>div{height:auto;aspect-ratio:1.15}
+.renovation-list-page:not(.renovation-construction-page) .renovation-list-card--wide{grid-column:1/-1}
+.renovation-list-page:not(.renovation-construction-page) .renovation-list-card--wide .renovation-list-pair figure>div{height:auto;aspect-ratio:1.6!important}
+.renovation-construction-page .renovation-list-card--wide .renovation-list-pair figure>div{height:auto;aspect-ratio:1.6!important}
+
+/* Each homepage benefit is a two-column image/content row, alternating per card. */
+.renovation-home .renovation-advantage-item{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:clamp(420px,40vw,560px);align-items:stretch;border-radius:22px;background:#e9e7e7;box-shadow:0 16px 36px rgba(32,51,44,.13)}
+.renovation-home .renovation-advantage-photo{display:block!important;grid-area:1 / 1 / 2 / 2!important;width:100%;height:100%;min-height:0;aspect-ratio:auto;overflow:hidden;background:#f0e8d8}
+.renovation-home .renovation-advantage-photo img{object-fit:cover;object-position:center}
+.renovation-home .renovation-advantage-copy{display:flex!important;grid-area:1 / 2 / 2 / 3!important;flex-direction:column;align-items:center;justify-content:center;align-self:stretch;gap:22px;padding:clamp(30px,4vw,58px)!important;background:#e9e7e7;text-align:center}
+.renovation-home .renovation-advantage-heading{display:block;width:100%;max-width:540px;padding:0}
+.renovation-home .renovation-advantage-heading h3{margin:0;color:#805b0b;font-size:clamp(25px,2.7vw,36px);font-weight:500;line-height:1.22;letter-spacing:-.015em}
+.renovation-home .renovation-advantage-heading h3 span{white-space:nowrap}
+.renovation-home .renovation-advantage-description{width:100%;max-width:560px;padding:0}
+.renovation-home .renovation-advantage-description p{margin:0 0 14px;color:#26312d;font-size:16px;line-height:1.65}
+.renovation-home .renovation-advantage-list>.scroll-reveal:nth-child(even)>.renovation-advantage-item>.renovation-advantage-photo{grid-area:1 / 2 / 2 / 3!important}
+.renovation-home .renovation-advantage-list>.scroll-reveal:nth-child(even)>.renovation-advantage-item>.renovation-advantage-copy{grid-area:1 / 1 / 2 / 2!important}
+@media(max-width:760px){
+  .renovation-home .renovation-advantage-item{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto}
+  .renovation-home .renovation-advantage-photo,.renovation-home .renovation-advantage-list>.scroll-reveal:nth-child(even)>.renovation-advantage-item>.renovation-advantage-photo{grid-area:1 / 1 / 2 / 2!important;width:100%;height:auto;min-height:0;aspect-ratio:4/3}
+  .renovation-home .renovation-advantage-copy,.renovation-home .renovation-advantage-list>.scroll-reveal:nth-child(even)>.renovation-advantage-item>.renovation-advantage-copy{grid-area:2 / 1 / 3 / 2!important;gap:18px;padding:32px 24px!important}
+  .renovation-home .renovation-advantage-heading h3{font-size:clamp(23px,6vw,30px)}
+  .renovation-home .renovation-advantage-description p{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){.renovation-home .renovation-advantage-item,.renovation-home .renovation-advantage-photo img{transition:none!important;transform:none!important}}
 @media(max-width:760px){.renovation-list-page .renovation-list-grid>.renovation-list-card:last-child:nth-child(odd){grid-column:auto}.renovation-list-page .renovation-list-grid>.renovation-list-card:last-child:nth-child(odd) .renovation-list-pair figure>div{height:clamp(160px,48vw,280px);aspect-ratio:auto}}
+@media(max-width:760px){.renovation-list-page:not(.renovation-construction-page) .renovation-list-card--wide{grid-column:auto}.renovation-list-page:not(.renovation-construction-page) .renovation-list-card--wide .renovation-list-pair figure>div{height:clamp(160px,48vw,280px);aspect-ratio:auto!important}}
+@media(max-width:760px){.renovation-construction-page .renovation-list-card--wide .renovation-list-pair figure>div{aspect-ratio:1.08!important}}

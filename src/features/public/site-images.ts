@@ -1,11 +1,13 @@
-const project = (name: string) => `/images/studio-projects/${name}.webp`;
+const image = (name: string) => `/images/studio-projects/${name}`;
+const project = (name: string) => image(`${name}.webp`);
+const sourcePhoto = (name: string) => image(`${name}.jpg`);
 
 const portfolioImages: Record<string, { primary: string; secondary?: string }> = {
   "terracotta-tropical-facade": { primary: project("rumah-novi-1"), secondary: project("rumah-novi-2") },
   "timber-tropical-home": { primary: project("gate-7a-1"), secondary: project("gate-7a-2") },
   "calm-living-space": { primary: project("interior-bupati"), secondary: project("kamar-tidur") },
   "material-and-rhythm": { primary: project("uncu-caffe-interior"), secondary: project("caffe-container") },
-  "classic-tropical-villa": { primary: project("rumah-bu-yola") },
+  "classic-tropical-villa": { primary: sourcePhoto("wahana-maisa") },
   "family-floor-plan": { primary: project("denah-3d") },
   "architectural-massing-study": { primary: project("rumah-riki") },
   "garden-framed-modern-home": { primary: project("genery-residence-70"), secondary: project("genery-residence-75") },
@@ -14,16 +16,16 @@ const portfolioImages: Record<string, { primary: string; secondary?: string }> =
 
 export const siteImages = {
   hero: project("rumah-bu-yola"),
-  homeProjects: [project("rumah-bu-yola"), project("rumah-gusfitri-1"), project("genery-residence-75")],
+  homeProjects: [project("rumah-bu-deni"), project("majoelo-tw"), project("villa-kebun-teh")],
   benefits: {
-    premium: project("rumah-bu-yola"),
-    compact: project("genery-residence-70"),
-    style: project("gate-7a-1"),
-    redesign: project("rumah-novi-1"),
-    threeD: project("rumah-riki"),
-    buildable: project("rumah-pak-junaidi"),
+    premium: sourcePhoto("pilar-type-110"),
+    compact: sourcePhoto("rumah-type-45"),
+    style: sourcePhoto("pilar-type-97"),
+    redesign: project("interior-exo"),
+    threeD: sourcePhoto("rumah-gusfitri-3"),
+    buildable: sourcePhoto("pilar-type-73"),
     process: project("mini-aula-polda"),
-    guidance: project("villa-kebun-teh"),
+    guidance: sourcePhoto("mutia-raihan"),
   },
   gallery: [
     project("rumah-novi-1"),

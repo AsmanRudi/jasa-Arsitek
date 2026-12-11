@@ -24,10 +24,14 @@ export function RenovationProjectList({ locale, type = "design", page = 1, publi
     {publishedItems.length > 0 && <p className="renovation-list-note">{isId ? "Karya renovasi yang diterbitkan oleh Ruang Arsitek." : "Renovation projects published by Ruang Arsitek."}</p>}
     <p className="renovation-list-count">{itemCount} {labels.count}<span> · {labels.page} {currentPage} / {pageCount}</span></p>
     <div className="renovation-list-grid">
-      {publishedItems.length ? publishedPageItems.map((item) => {
+      {publishedItems.length ? publishedPageItems.map((item, index) => {
         const imageSources = item.images.slice(0, 2).map(({ url }) => url);
+        const isWideFinalCard = index === publishedPageItems.length - 1 && (
+          (type === "design" && publishedPageItems.length % 2 === 1) ||
+          (type === "construction" && publishedPageItems.length % 2 === 0)
+        );
         if (!imageSources.length) imageSources.push(siteImages.homeProjects[0]);
-        return <article className={`renovation-list-card${type === "construction" ? " renovation-list-card--construction" : ""}`} key={item.id}>
+        return <article className={`renovation-list-card${type === "construction" ? " renovation-list-card--construction" : ""}${isWideFinalCard ? " renovation-list-card--wide" : ""}`} style={isWideFinalCard ? { gridColumn: "1 / -1" } : undefined} key={item.id}>
           <Link href={`/${locale}/portfolio/${item.slug}`}>
             <div className={`renovation-list-pair${imageSources.length === 1 ? " renovation-list-pair--single" : ""}`}>
               {imageSources.map((image, index) => <figure key={`${image}-${index}`}><div><Image src={image} alt={item.images[index]?.altText || `${item.title} — ${labels.designImage}`} fill sizes="(max-width: 700px) 100vw, 50vw" unoptimized /><figcaption>{labels.designImage}</figcaption></div></figure>)}
@@ -35,10 +39,14 @@ export function RenovationProjectList({ locale, type = "design", page = 1, publi
             <div className="renovation-list-caption"><div>{item.publishedAt && <time dateTime={item.publishedAt}>{new Intl.DateTimeFormat(locale === "id" ? "id-ID" : "en-US", { dateStyle: "long" }).format(new Date(item.publishedAt))}</time>}<h2>{item.title}</h2><p>{item.category || item.summary}</p></div><ArrowUpRight size={17}/></div>
           </Link>
         </article>;
-      }) : pageItems.map((item) => {
+      }) : pageItems.map((item, index) => {
         const images = siteImages.portfolio[item.slug];
         const imageSources = [images.primary, images.secondary].filter((image): image is string => Boolean(image));
-        return <article className={`renovation-list-card${type === "construction" ? " renovation-list-card--construction" : ""}`} key={item.slug}>
+        const isWideFinalCard = index === pageItems.length - 1 && (
+          (type === "design" && pageItems.length % 2 === 1) ||
+          (type === "construction" && pageItems.length % 2 === 0)
+        );
+        return <article className={`renovation-list-card${type === "construction" ? " renovation-list-card--construction" : ""}${isWideFinalCard ? " renovation-list-card--wide" : ""}`} style={isWideFinalCard ? { gridColumn: "1 / -1" } : undefined} key={item.slug}>
           <Link href={`/${locale}/portfolio/${item.slug}`}>
             <div className={`renovation-list-pair${imageSources.length === 1 ? " renovation-list-pair--single" : ""}`}>
               {imageSources.map((image, index) => <figure key={image}><div><Image src={image} alt={item.imageAlt[index] ?? item.imageAlt[0]} fill sizes="(max-width: 700px) 100vw, 50vw"/><figcaption>{labels.designImage}</figcaption></div></figure>)}
